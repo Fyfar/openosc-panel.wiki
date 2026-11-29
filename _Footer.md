@@ -1,0 +1,1 @@
+[OpenOSC Panel](https://github.com/Fyfar/openosc-panel) · [Report an issue](https://github.com/Fyfar/openosc-panel/issues/new/choose) · Independent project, not affiliated with ZOYI, ZOTEK or the OpenOSC firmware project.

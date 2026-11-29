@@ -1,0 +1,64 @@
+## The device isn't in the list
+
+Check these in order:
+
+1. The device runs OpenOSC. The stock firmware doesn't show up.
+2. USB is on under *Settings → Files & USB*, and the performance profile is 200/100.
+3. The cable carries data. Try another one; many only charge.
+4. No other program or tab is using the device. Close serial terminals, the Arduino IDE and other panel tabs.
+5. On Linux, your user is in the `dialout` group (log out and back in after adding it).
+6. The device isn't in Recovery mode (where it shows up as a USB drive). Restart it normally.
+
+## "Web Serial is unavailable in this browser"
+
+Your browser can't talk to serial devices. Use Chrome, Edge, Opera or Firefox 151 or newer on a desktop or laptop.
+
+## The panel warns about the firmware
+
+Your firmware is older than 0.21.4, or the panel couldn't read its version. You can still connect, but some features may not work. Updating is the better fix; see [[Firmware Compatibility]].
+
+## The connection keeps dropping
+
+The most common cause is pressing MODE on the device to switch between scope and meter, which disconnects USB. Reconnect, and switch with the panel's tabs from then on. A loose cable or the computer going to sleep has the same effect.
+
+If the panel hangs while connecting after a reload, unplug the device and plug it back in.
+
+## The buttons on the device don't work
+
+The panel has the device in Remote mode. Click **Remote** in the header to switch back to Local, or hold MENU on the device.
+
+## A setting jumps back, or a red message appears
+
+The device refused the value. The message says why. Typical reasons:
+
+- the frequency is too high for the chosen wave shape (see the [limits](Generator#limits))
+- CH1 interleave is set to On while CH2 is also on
+- the trigger level is off the screen
+- on a ZT706S, the amplitude is too high for the shape
+
+## A reading looks wrong
+
+| What you see | Why, and what to do |
+|---|---|
+| FC frequency is way off | The counter counts trigger crossings. Move the trigger level into the signal. |
+| Vpp jumps on a clean sine | Vpp includes noise peaks. Use RMS × 2.83 for a sine's level. |
+| CLIP is showing | The signal goes off screen and readings come out low. Increase the volts per division. |
+| Voltages are ten times off | The probe ratio in the panel doesn't match the switch on the probe. |
+| An FFT peak at an odd frequency | Possibly aliasing. Change the time base: a real peak stays, an aliased one moves. |
+| CH1 and CH2 look swapped | The device's *Swap CH1/CH2* setting only relabels its own screen. The panel always shows the physical inputs. |
+| The generator frequency measures slightly off | Normal. The generator rounds to the nearest frequency it can make. |
+| Temperature won't switch on | Type K needs a junction temperature. Enter it in **Manual junction °C**. |
+
+## The scope feels slow
+
+See [[Why Is It Slow]]. The quick wins are newer firmware (0.21.9 or later), fewer points per channel, one channel, the FFT closed, and Roll mode for slow signals.
+
+## Multimeter recording problems
+
+If **Restore** doesn't appear after a crash, connect the meter and open the multimeter view. The offer only shows there, and only in the first tab you open.
+
+If **Start logging** is greyed out, a note below it says why. Usually the recording holds a different function (switch back, or press **Clear data**), it's full (export the CSV, then clear), or a saved recording is waiting for you to choose **Restore** or **Discard**.
+
+## Still stuck?
+
+[Open an issue](https://github.com/Fyfar/openosc-panel/issues/new/choose). Include the device model, the OpenOSC version from the header and the panel version from the status bar. A screenshot of the panel and of the device screen helps a lot.

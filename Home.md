@@ -1,1 +1,30 @@
-Welcome to the openosc-panel wiki!
+OpenOSC Panel lets you use a ZOYI ZT703S or ZT706S from your web browser. You get the multimeter, oscilloscope, signal generator and a Bode plotter on your computer screen, over a single USB cable. There is nothing to install, and your measurements stay on your computer.
+
+The device has to run the [OpenOSC](https://github.com/bve/OpenOSC) firmware. The stock ZOYI firmware can't be controlled over USB.
+
+![OpenOSC Panel](https://raw.githubusercontent.com/Fyfar/openosc-panel/main/images/hero.jpg)
+
+**[Open the app](https://fyfar.github.io/openosc-panel/)**
+
+> [!CAUTION]
+> The USB port is not isolated. The probe ground is connected to your computer's ground, so never measure mains, or anything that floats above ground, while the cable is plugged in.
+
+## Where to start
+
+If you're new, read [[Getting Started]] first, then [[The Interface]]. Each instrument has its own page: [[Multimeter]], [[Oscilloscope]], [[Generator]] and [[Bode Plot]].
+
+## Before you use it
+
+- The scope and the multimeter can't run at the same time. The panel switches the device between them for you, which takes about a second. The generator keeps running through the switch.
+- Only one browser tab can talk to the device.
+- When you reload the page, only your multimeter recording and your colour theme come back. Export scope captures and Bode results before you close the tab.
+- The panel can only go as fast as the device answers over USB. If something feels slow, [[Why Is It Slow]] explains what to expect and what helps.
+- The ZT703S is tested. The ZT706S should work, but nobody has tried it on a real device yet, so reports are very welcome.
+
+## More help
+
+- [[Troubleshooting]] covers connection problems and readings that look wrong.
+- [[Limitations]] lists what the panel can't do yet.
+- [[Firmware Compatibility]] says which OpenOSC version you need for which feature.
+
+Found a bug? [Open an issue](https://github.com/Fyfar/openosc-panel/issues/new/choose) and include your device model, the OpenOSC version and the panel version.
