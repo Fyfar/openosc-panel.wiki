@@ -18,7 +18,7 @@ Changing the function can take a few seconds while the meter settles. That's nor
 
 ## Temperature
 
-For type K, the meter measures the temperature itself. It needs to know the temperature at the connector (the cold junction), so type it into **Manual junction °C**. Without it, the meter won't switch to temperature.
+For type K, the meter measures the temperature itself. It needs to know the temperature at the connector (the cold junction), so type it into **Manual junction °C**. Without it, the meter won't switch to temperature. The junction has to be between −50 and 100 °C; anything else gets a red note and the old value stays.
 
 For types B, E, J, N, R, S and T, the panel works out the temperature from the meter's millivolt reading, using the junction temperature you type into **Junction °C**. Readings outside the range of the chosen type show as `OL`. These extra types haven't been checked against a real J or T probe yet.
 
@@ -36,6 +36,8 @@ Nothing is recorded until you press **Start logging**. A recording holds one fun
 
 You can let the reading itself control the recording. Set **Start when** the reading goes above or below a value, **Stop when** it goes above or below another, or both. With a start condition set, the button says **Arm**. Recording begins with the first reading past the start value and ends with the first reading past the stop value.
 
+The value has to be something the meter can show in that function. A start at 2000 V, or a diode trigger above 3.3 V, would wait forever, so the panel refuses it with a note.
+
 Tick **Repeat** to arm again after each stop. The next run only begins once the reading has gone back outside the start condition, so a long event doesn't start dozens of runs. All runs go into the same recording, separated by gaps.
 
 ### If the browser crashes
@@ -52,7 +54,7 @@ The **Line** chart can show the last 10 seconds, 1 minute, 10 minutes, 1 hour, o
 
 The **Histogram** shows how often each value came up. Values far from the rest are collected in an amber bar at each edge.
 
-The Y axis scales itself by default. You can set a fixed range instead; an amber label then tells you when readings go off the top or the bottom. Move the mouse over the chart to see the time and value of a reading.
+The Y axis scales itself by default. You can set a fixed range instead; an amber label then tells you when readings go off the top or the bottom. Min must be below Max, and both must be inside what the meter can read in that function. Move the mouse over the chart to see the time and value of a reading.
 
 ## Statistics
 

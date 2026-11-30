@@ -18,7 +18,7 @@ If you're new, read [[Getting Started]] first, then [[The Interface]]. Each inst
 - The scope and the multimeter can't run at the same time. The panel switches the device between them for you, which takes about a second, and reconnects by itself when you switch with the device's MODE key. The generator keeps running through the switch.
 - The panel never changes the device's firmware, and blocks the commands that would. See [[The Interface]].
 - Only one browser tab can talk to the device.
-- When you reload the page, only your multimeter recording and your colour theme come back. Export scope captures and Bode results before you close the tab.
+- A reload brings back your multimeter recording, your colour theme and how you had the views set up. Scope captures and Bode results don't come back, so export them before you close the tab. See [what a reload keeps](The-Interface#what-a-reload-keeps).
 - The panel can only go as fast as the device answers over USB. If something feels slow, [[Why Is It Slow]] explains what to expect and what helps.
 - The ZT703S is tested. The ZT706S should work, but nobody has tried it on a real device yet, so reports are very welcome.
 

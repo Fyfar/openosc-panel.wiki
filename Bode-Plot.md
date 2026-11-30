@@ -17,6 +17,8 @@ When the sweep starts, the panel sets up the scope and generator itself, so it d
 
 During the sweep, each channel's volts per division adapts to the signal, so small signals in a filter's stopband still get measured properly. Each point is plotted at the frequency actually measured on CH1.
 
+While the sweep runs, the instrument tabs and ⋮ → **Files** are greyed out. The sweep needs the device to itself until it has restored your settings.
+
 **Stop sweep** finishes the current point first, then restores the device. Points at 10 Hz or below take a while, and a line under the progress bar shows how long the current one has been running.
 
 ## Reading the results
@@ -34,7 +36,7 @@ The −3 dB points are measured from the flat part of the response when the swee
 
 Turn on **Cursors A B** to place two lines on the chart. Drag them (they snap to measured points) to read the frequency, gain and phase at each one, and the difference B − A in hertz, dB and degrees.
 
-**Export CSV** saves frequency, gain and phase for every point. Do this before you reload, because results aren't kept.
+**Export CSV** saves frequency, gain and phase for every point. Do this before you reload, because results aren't kept. The frequency range and points per decade are remembered.
 
 ## How accurate is it?
 

@@ -39,6 +39,8 @@ You can also switch with the MODE key on the device. The device then drops off U
 - The panel only reconnects to the same device (same serial number). If you have a second meter plugged in, it's left alone.
 - If the device doesn't come back within 5 seconds (cable pulled, device switched off), the panel shows the connect screen and a "Device disconnected" message.
 - If the device comes back on firmware older than the panel supports, you get the same firmware question as when you connect.
+
+While a Bode sweep runs or the Files window is open, the tabs are greyed out. Both need the device to themselves until they finish.
 - **Disconnect is final.** After you click Disconnect, the panel never reconnects on its own, even if the device reappears a moment later. Click **Connect device** when you want it back.
 
 ## Changes go both ways
@@ -49,12 +51,15 @@ Some settings come in fixed steps on the device, such as volts per division, tim
 
 If the device refuses something, a red message appears at the bottom of the screen saying why. Close it with ×.
 
+The panel also checks typed values against what the device can actually do. A junction temperature of 500 °C, a trigger value the meter can't read in that function, or a trigger time shorter than one sample is refused with a short note saying why, and the old value stays.
+
 ## Files on the device
 
 ⋮ → **Files** lists what the device has saved in its folders: **SCREENSHOTS**, **LOGS**, **CAPTURES**, **DECODE** and **FRA**. Pick a folder tab to see each file with its size, and click **Download** to save it on your computer. Compressed files (`.gz`, such as scope captures) are unpacked as they download, so you get a plain `.csv`. **Refresh** reads the folder again.
 
 - It needs OpenOSC 0.21.9 or newer. On older firmware the menu item is greyed out and says so.
 - The live view pauses while the Files window is open, and carries on when you close it.
+- Files can't open during a Bode sweep. The menu item stays greyed out until the sweep has ended and put your settings back.
 - If a download fails with "in use on the device", the device itself is using that file (for example its Waveforms menu is open). Close that menu and try again.
 - Files is read-only on purpose: there's no delete, rename or upload. Delete files on the device itself.
 
@@ -75,3 +80,17 @@ To update the firmware, use the device and the [OpenOSC installation guide](http
 ## Colour themes
 
 The palette button picks the colour theme for the whole panel, charts included: **Dark** and **Carbon** are dark, **Datasheet** and **Front Panel** are light. The menu stays open so you can compare them. Your choice is remembered, and the connect screen has the same button.
+
+**System** is the default. It follows your computer's dark or light setting (Dark or Datasheet) and changes along with it, for example when your OS switches to dark mode in the evening. Pick any other theme to keep that one.
+
+## What a reload keeps
+
+The browser remembers how you set up the views:
+
+- the colour theme
+- the scope's cursor mode and which sidebar sections are open
+- the FFT window, scale and span
+- the Bode start, stop and points per decade
+- the multimeter chart's time window and a fixed Y range
+
+Device settings such as volts per division or the generator frequency are never saved in the browser. The device keeps them, and the panel reads them when it connects. The multimeter recording has its own crash protection (see [Multimeter](Multimeter#if-the-browser-crashes)). Scope captures, Bode results and the thermocouple junction temperature are gone after a reload.

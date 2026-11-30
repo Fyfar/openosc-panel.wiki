@@ -6,7 +6,7 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 - One device per tab, and one tab per device.
 - The scope and the multimeter never run at the same time.
 - The USB port isn't isolated from the probes.
-- A reload keeps only your colour theme and one multimeter recording. Settings, scope captures and Bode results are lost.
+- A reload keeps your colour theme, one multimeter recording and some view settings ([which ones](The-Interface#what-a-reload-keeps)). Scope captures, Bode results and the thermocouple junction temperature are lost.
 - The downloaded single-file version doesn't update itself.
 - The command console only shows on wide windows, and the layout isn't designed for phones.
 - Files can only list and download. Deleting, renaming and uploading are left out on purpose.

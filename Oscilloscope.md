@@ -16,6 +16,20 @@ The oscilloscope view shows both channels on a large 10 × 8 division grid, with
 | CSV | Saves the whole capture, not only what's on screen. Long captures make big files. |
 | PNG | Saves a picture of the trace with its settings and main readings. |
 
+## Keyboard shortcuts
+
+You can run the scope from the keyboard and keep both hands near the probes:
+
+| Key | What it does |
+|---|---|
+| Space | Run / Stop |
+| S | Single |
+| ← / → | Time per division down / up |
+| ↓ / ↑ | Volts per division down / up, on the chosen channel |
+| 1 / 2 | Chooses CH1 or CH2 for the arrow keys |
+
+The keyboard icon in the toolbar lists them too. The keys do nothing while you type in a field, while a dialog is open, or when you hold Ctrl, Alt, Shift or Cmd. A focused slider keeps its own arrow keys.
+
 ## Settings
 
 The panel on the right has CH1, CH2, Horizontal, Trigger and Acquisition sections. Each section folds down to one line showing its current values.
@@ -32,7 +46,7 @@ You can trigger on an **Edge**, a **Pulse** of a certain width, a **Runt** (a pu
 
 - **Sweep:** Auto shows something even without a trigger, Normal shows only triggered captures, and Single captures once.
 - **Level:** Edge and Pulse have one level. Runt and Rise/fall have a high and a low level, and the one that decides is marked "(trigger)".
-- **Time limits:** type them the way you'd say them, like `50us`, `1.5 ms` or `200n`. The note under the field shows the finest step at the current sample rate.
+- **Time limits:** type them the way you'd say them, like `50us`, `1.5 ms` or `200n`. The note under the field shows the finest step at the current sample rate. The scope counts whole samples inside one capture, so a time shorter than one sample or longer than the capture can never match. The panel refuses those and tells you which way to change the time per division.
 - **Trigger 50 %** puts the level in the middle of the signal and the trigger point in the middle of the screen. **Center trigger** only moves the trigger point.
 
 Pulse, Runt and Rise/fall can miss a rare bad pulse among many good ones, because the scope needs a moment to get ready again after each check. To see only the pulses that match, use Normal or Single rather than Auto.

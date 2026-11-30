@@ -6,7 +6,7 @@ Pick Sine, Square, Triangle, Half sine, Positive sine or Ramp.
 
 Type the frequency the way you'd say it: `10k`, `2.5 MHz`, `500 mHz` or `1e3`. Lowercase `m` means milli and uppercase `M` means mega. The value applies when you press Enter or click elsewhere. You don't need to click the field first: start typing a number anywhere in the view and it goes into the frequency field.
 
-A frequency above what the shape allows is lowered to the limit. If the panel can't read what you typed, a note appears under the field.
+A frequency above what the shape allows is lowered to the limit. If the panel can't read what you typed, or it's below the lowest frequency, a note appears under the field.
 
 Square waves also have a duty cycle. **Output** turns the signal on and off. **Restore output at power-on** makes the device start with the output already on.
 
@@ -25,7 +25,7 @@ Square waves also have a duty cycle. **Output** turns the signal on and off. **R
 
 ## Output level on the ZT703S
 
-The ZT703S sets its level with presets called Dedicated, Low and High. You can also pick Custom and set the low and high levels with the two sliders. Square waves can use Factory or PWM drive.
+The ZT703S sets its level with presets called Dedicated, Low and High. You can also pick Custom and set the low and high levels with the two sliders. Each slider stops at the other one, because the device refuses a low level above the high level. Square waves can use Factory or PWM drive.
 
 The ZT703S has no calibrated output voltage, so measure the level with the scope. For a sine, take the RMS reading and multiply it by 2.83. Vpp tends to read high because it includes noise peaks.
 
