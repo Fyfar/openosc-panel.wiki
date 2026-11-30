@@ -1,9 +1,10 @@
-The oscilloscope view shows both channels on a large 10 × 8 division grid, with the device's measurements, a spectrum (FFT), the protocol decoder and exports.
+The oscilloscope view shows both channels on a large 10 × 8 division grid, with the device's measurements, a spectrum (FFT), the protocol decoder, an XY mode and exports.
 
 ## Toolbar
 
 | Button | What it does |
 |---|---|
+| Y-T / XY | Switches the plot between voltage over time and CH2 against CH1. See [XY mode](#xy-mode). |
 | Run / Stop | Starts or freezes the capture. |
 | Single | Waits for one trigger, captures, then stops. |
 | Force | Triggers right away. It only shows while the scope is waiting for a trigger. |
@@ -11,6 +12,7 @@ The oscilloscope view shows both channels on a large 10 × 8 division grid, with
 | Cursors | Off, Time, Level or Both. Drag the lines on the plot to read time and voltage differences. |
 | FFT | Opens the spectrum under the trace. |
 | Decode | Shows the device's protocol decoder results as a table. |
+| Dots / Lines | Only in XY: draws each point alone, or joins them. |
 | CSV | Saves the whole capture, not only what's on screen. Long captures make big files. |
 | PNG | Saves a picture of the trace with its settings and main readings. |
 
@@ -57,6 +59,25 @@ The scope has no filter against aliasing. A signal faster than half the sample r
 ## Decode
 
 Set up the decoder on the device first, under *Analyze → Decoder*. It supports UART, RS-232, RS-485, DMX512, I2C, SPI, LIN and CAN. Then press **Decode** in the panel. The table lists each decoded event with its time, type, hex and ASCII value, and any errors. The device decodes up to 512 events per capture.
+
+## XY mode
+
+XY plots CH2 (up and down) against CH1 (left and right) instead of against time. Use it for Lissajous figures, the curve of a component, or vector art drawn by anything with two analog outputs.
+
+![A clock face drawn in XY mode by an ESP32's two DAC outputs on CH1 and CH2](https://raw.githubusercontent.com/wiki/Fyfar/openosc-panel/images/xy-clock.png)
+
+This clock is an ESP32 driving its two DACs into CH1 and CH2.
+
+- **Turn it on** with **Y-T / XY** in the toolbar. Both channels must be on, and you need OpenOSC 0.21.9 or newer. Turning a channel off goes back to Y-T.
+- **Size and position:** CH1's volts per division and offset set the horizontal size and position, CH2's the vertical ones. The grid divisions are square in XY, so a circle stays round.
+- **Off-centre picture:** a signal that only goes from 0 to 3.3 V, like an ESP32 DAC, sits in one corner. Set each channel's offset to about −1.65 V (DC coupling) to centre it.
+- **Time per division** doesn't stretch anything any more. It decides how much time goes into one picture. For vector art, show about one full redraw; for a Lissajous figure, a few periods. With many more periods than that, the figure turns into scribble.
+- **Dots or Lines:** Dots draw each point alone, like the beam of an analog scope. Lines join the points, which also draws a line across every jump from one stroke to the next.
+- When you switch to XY, the panel sets the sweep to Auto and limits the time base to 100 ms per division, as the device does in its own XY mode.
+- Cursors, FFT and Decode are hidden in XY and come back as you left them in Y-T. The measurements stay.
+- Each picture uses 8192 points per channel, taken at the same moments on both channels. It updates a little slower than the normal trace.
+
+The panel draws XY itself. The device's own screen stays in Y-T.
 
 ## What you see on screen
 

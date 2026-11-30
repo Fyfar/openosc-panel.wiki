@@ -5,7 +5,7 @@ The panel checks the firmware version when it connects and turns on only the fea
 | older than 0.21.4 | Not supported. The panel asks before connecting, and parts of it may not work. |
 | 0.21.4 | The minimum. Everything works, but the scope is slower and its readings are calculated in the browser. |
 | 0.21.8 | On the ZT703S, fixes the generator output that could stop on its own. The sine limit becomes 223 kHz. |
-| 0.21.9 | Recommended. The scope is about three times faster, short glitches stay visible, and readings come from the device itself. Adds the Files window. |
+| 0.21.9 | Recommended. The scope is about three times faster, short glitches stay visible, and readings come from the device itself. Adds the Files window and XY mode. |
 | 0.21.19 | Adds the Pulse, Runt and Rise/fall triggers. |
 
 The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19. It hasn't been tried on a real ZT706S yet.

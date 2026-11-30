@@ -15,7 +15,8 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 ## Oscilloscope
 
 - You can't zoom into the part of a capture that's off screen. The CSV export has all of it.
-- There's no XY mode, maths channel, reference waveform or persistence display.
+- There's no maths channel, reference waveform or persistence display.
+- XY mode has no cursors, persistence or zoom, and no readings taken from the picture itself.
 - Bandwidth limit, channel invert and the device's display settings can't be changed from the panel.
 - Pulse, Runt and Rise/fall triggers can miss a rare event among many normal ones.
 - The decoder table only shows what the device decoded. You set up the protocol on the device, and there's no filter or export for the table yet.

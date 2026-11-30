@@ -6,7 +6,7 @@ With fast time bases and one channel, the trace updates up to about 25 times a s
 
 Slow time bases are the biggest factor. At 100 ms per division the screen holds a whole second of signal, so a new picture can't arrive more than once a second, and slower settings often take about twice the time shown on screen. Roll mode lets you watch the signal come in instead of waiting for the whole screen.
 
-The amount of data matters too. Lowering *Points / channel* in the Acquisition section gives more updates per second, and a second channel doubles what has to come over USB. With the FFT open, the trace runs roughly 10 to 25 % slower. Firmware older than OpenOSC 0.21.9 makes the scope about three times slower.
+The amount of data matters too. Lowering *Points / channel* in the Acquisition section gives more updates per second, and a second channel doubles what has to come over USB. With the FFT open, the trace runs roughly 10 to 25 % slower, and in XY mode about 15 % slower, because each picture has 8192 points per channel. Firmware older than OpenOSC 0.21.9 makes the scope about three times slower.
 
 The frame counter on the device's own screen shows how often the device redraws. A still picture can read 1 or 2 fps even when everything works. The status bar at the bottom of the panel shows the real update rate.
 
