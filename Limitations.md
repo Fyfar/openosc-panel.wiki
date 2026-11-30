@@ -8,8 +8,9 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 - The USB port isn't isolated from the probes.
 - A reload keeps only your colour theme and one multimeter recording. Settings, scope captures and Bode results are lost.
 - The downloaded single-file version doesn't update itself.
-- Pressing MODE on the device to switch between scope and meter drops the connection. Use the panel's tabs instead.
 - The command console only shows on wide windows, and the layout isn't designed for phones.
+- Files can only list and download. Deleting, renaming and uploading are left out on purpose.
+- The panel never uploads firmware or restarts the device into Recovery, and the console blocks those commands.
 
 ## Oscilloscope
 

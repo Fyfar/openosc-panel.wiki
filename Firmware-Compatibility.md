@@ -5,7 +5,7 @@ The panel checks the firmware version when it connects and turns on only the fea
 | older than 0.21.4 | Not supported. The panel asks before connecting, and parts of it may not work. |
 | 0.21.4 | The minimum. Everything works, but the scope is slower and its readings are calculated in the browser. |
 | 0.21.8 | On the ZT703S, fixes the generator output that could stop on its own. The sine limit becomes 223 kHz. |
-| 0.21.9 | Recommended. The scope is about three times faster, short glitches stay visible, and readings come from the device itself. |
+| 0.21.9 | Recommended. The scope is about three times faster, short glitches stay visible, and readings come from the device itself. Adds the Files window. |
 | 0.21.19 | Adds the Pulse, Runt and Rise/fall triggers. |
 
 The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19. It hasn't been tried on a real ZT706S yet.
@@ -14,7 +14,7 @@ The 0.22 versions are pre-releases and haven't been tested with the panel. A few
 
 ## How to update
 
-Download the firmware from the [OpenOSC releases page](https://github.com/bve/OpenOSC/releases) and follow the [installation guide](https://github.com/bve/OpenOSC/wiki/Installation). The panel can put the device into the right mode for copying the file: ⋮ → **Reboot to Recovery (files)**. Flashing firmware is at your own risk.
+Download the firmware from the [OpenOSC releases page](https://github.com/bve/OpenOSC/releases) and follow the [installation guide](https://github.com/bve/OpenOSC/wiki/Installation). The panel doesn't install firmware or restart the device into Recovery, and it blocks the console commands that would (see [The Interface](The-Interface#firmware-commands-are-blocked)). Flashing firmware is at your own risk.
 
 ## Device settings that matter
 

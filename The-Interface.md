@@ -15,12 +15,12 @@ On the right side of the header:
 | Item | What it does |
 |---|---|
 | Not isolated | A reminder that USB ground is probe ground. |
-| Connected | The model and firmware version. If it says "Re-enumerating…", the device is switching modes. |
+| Connected | The model and firmware version. If it says "Re-enumerating…", the device is switching modes or the panel is reconnecting to it. |
 | Local / Remote | Remote locks the buttons on the device while you work from the computer. Click again to unlock, or hold MENU on the device. |
 | Camera | Takes a picture of the device's own screen, which you can save as PNG. |
-| Terminal | A console for typing firmware commands directly. Meant for advanced users; the [OpenOSC wiki](https://github.com/bve/OpenOSC/wiki/SCPI-Reference) lists the commands. It only shows on wide windows. |
-| Palette | Colour theme. There are two dark and two light ones, and your choice is remembered. |
-| ⋮ | Device info, Reboot to Recovery (the device restarts as a USB drive, for copying files or firmware) and Disconnect. |
+| Terminal | The SCPI console, for typing firmware commands yourself. See [below](#the-scpi-console). |
+| Palette | Colour theme. See [below](#colour-themes). |
+| ⋮ | **Device info & diagnostics** (sends a few status queries to the console), **Files** (see [below](#files-on-the-device)) and **Disconnect**. |
 
 ## The status bar
 
@@ -34,7 +34,12 @@ The device runs either as a scope or as a multimeter, never both. When you pick 
 - The generator keeps running through a switch.
 - A multimeter recording stops when you open the Oscilloscope or Bode tab. It keeps going in the Generator tab.
 
-Switch with the panel's tabs, not the MODE key on the device. The MODE key drops the connection and you'd have to reconnect.
+You can also switch with the MODE key on the device. The device then drops off USB for a moment, and the panel shows "Device re-enumerated, reconnecting…" while it waits up to 5 seconds for it to come back. It reconnects without asking you to pick the port again and opens the view that fits the new mode. The Generator tab stays where it is.
+
+- The panel only reconnects to the same device (same serial number). If you have a second meter plugged in, it's left alone.
+- If the device doesn't come back within 5 seconds (cable pulled, device switched off), the panel shows the connect screen and a "Device disconnected" message.
+- If the device comes back on firmware older than the panel supports, you get the same firmware question as when you connect.
+- **Disconnect is final.** After you click Disconnect, the panel never reconnects on its own, even if the device reappears a moment later. Click **Connect device** when you want it back.
 
 ## Changes go both ways
 
@@ -43,3 +48,30 @@ When you change a setting in the panel, the device follows. When you change it w
 Some settings come in fixed steps on the device, such as volts per division, time per division and probe ratio. The panel only offers those steps, because the device refuses values in between.
 
 If the device refuses something, a red message appears at the bottom of the screen saying why. Close it with ×.
+
+## Files on the device
+
+⋮ → **Files** lists what the device has saved in its folders: **SCREENSHOTS**, **LOGS**, **CAPTURES**, **DECODE** and **FRA**. Pick a folder tab to see each file with its size, and click **Download** to save it on your computer. Compressed files (`.gz`, such as scope captures) are unpacked as they download, so you get a plain `.csv`. **Refresh** reads the folder again.
+
+- It needs OpenOSC 0.21.9 or newer. On older firmware the menu item is greyed out and says so.
+- The live view pauses while the Files window is open, and carries on when you close it.
+- If a download fails with "in use on the device", the device itself is using that file (for example its Waveforms menu is open). Close that menu and try again.
+- Files is read-only on purpose: there's no delete, rename or upload. Delete files on the device itself.
+
+## The SCPI console
+
+The terminal button in the header opens a console where you can type the firmware's text commands (SCPI) yourself, for example `*IDN?` or `SYST:ERR?`. Queries (with `?`) show the device's answer; for other commands an error appears only if the device reports one. The [OpenOSC SCPI reference](https://github.com/bve/OpenOSC/wiki/SCPI-Reference) lists every command. The console only shows on wide windows.
+
+It's meant for advanced users. A command typed there goes straight to the device, so it can change settings the panel then picks up.
+
+### Firmware commands are blocked
+
+The panel never touches the device's firmware. It refuses every command that uploads firmware or restarts the device into Recovery (where firmware gets installed): everything under `MMEMory:UPLoad` and `SYSTem:RECovery`. This applies to the console, and to anything else that drives the panel, such as a script or an AI agent working in the browser. A wrong command there could leave the device unable to start.
+
+The check follows the same rules as the device, so a block can't be dodged by spelling: short or long form (`SYST:REC`, `SYSTem:RECovery`), any letter case, a leading colon, or a command chained after `;` (`SYST:MODE?;REC`). A blocked line isn't sent at all, not even its other commands, and the console shows that firmware commands are disabled in this panel.
+
+To update the firmware, use the device and the [OpenOSC installation guide](https://github.com/bve/OpenOSC/wiki/Installation).
+
+## Colour themes
+
+The palette button picks the colour theme for the whole panel, charts included: **Dark** and **Carbon** are dark, **Datasheet** and **Front Panel** are light. The menu stays open so you can compare them. Your choice is remembered, and the connect screen has the same button.

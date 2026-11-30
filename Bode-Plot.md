@@ -32,7 +32,7 @@ Under the chart you'll find:
 
 The −3 dB points are measured from the flat part of the response when the sweep includes one, and from the peak otherwise. The label tells you which. Gain and phase margins assume you're measuring an open-loop gain.
 
-Turn on **Cursors A B** to place two lines on the chart and read the difference between them.
+Turn on **Cursors A B** to place two lines on the chart. Drag them (they snap to measured points) to read the frequency, gain and phase at each one, and the difference B − A in hertz, dB and degrees.
 
 **Export CSV** saves frequency, gain and phase for every point. Do this before you reload, because results aren't kept.
 

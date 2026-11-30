@@ -19,7 +19,9 @@ Your firmware is older than 0.21.4, or the panel couldn't read its version. You 
 
 ## The connection keeps dropping
 
-The most common cause is pressing MODE on the device to switch between scope and meter, which disconnects USB. Reconnect, and switch with the panel's tabs from then on. A loose cable or the computer going to sleep has the same effect.
+Pressing MODE on the device drops USB for a moment, and the panel reconnects by itself, usually within a second or two. If it gives up after 5 seconds with "Device disconnected", the device didn't come back: check the cable and that USB is still on. A loose cable or the computer going to sleep drops the connection too.
+
+After you click **Disconnect**, the panel stays disconnected on purpose. Click **Connect device** to continue.
 
 If the panel hangs while connecting after a reload, unplug the device and plug it back in.
 
@@ -35,6 +37,14 @@ The device refused the value. The message says why. Typical reasons:
 - CH1 interleave is set to On while CH2 is also on
 - the trigger level is off the screen
 - on a ZT706S, the amplitude is too high for the shape
+
+## The console says a command is blocked
+
+The panel refuses firmware upload and Recovery commands (`MMEM:UPL…`, `SYST:REC…`), so nobody can damage the device's firmware by accident. That's intended. See [The Interface](The-Interface#firmware-commands-are-blocked).
+
+## A download in Files fails
+
+"In use on the device" means the device has that file open, usually because its Waveforms menu is showing. Close the menu and try again.
 
 ## A reading looks wrong
 
