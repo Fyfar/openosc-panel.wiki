@@ -29,3 +29,15 @@ If you're new, read [[Getting Started]] first, then [[The Interface]]. Each inst
 - [[Firmware Compatibility]] says which OpenOSC version you need for which feature.
 
 Found a bug? [Open an issue](https://github.com/Fyfar/openosc-panel/issues/new/choose) and include your device model, the OpenOSC version and the panel version.
+
+## Support
+
+OpenOSC Panel is free and will stay free. If it saved you some time at the bench, or you just want to say thanks, you can chip in. It's entirely optional and unlocks nothing.
+
+| Method | How |
+|---|---|
+| PayPal | Send to `github@fyfar.uk` |
+| Card, Apple Pay, Google Pay | [Monobank jar](https://send.monobank.ua/jar/3AkjJ2Sdzm). Any Visa or Mastercard from any bank works. The jar is in Ukrainian hryvnia and your bank converts it: 200 UAH is about $5, 400 UAH about $10, 600 UAH about $15 |
+| USDT | `TJRxeLnhz9HVtbNYGnABvd7nodz2A7381f` on the TRON network (TRC-20 only; other networks will lose the funds) |
+
+Money isn't the only way to help. A bug report with your meter model and firmware version, a test on a ZT706S, or telling other owners about the panel helps just as much.

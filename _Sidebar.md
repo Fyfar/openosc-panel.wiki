@@ -1,5 +1,7 @@
 **[Open the app](https://fyfar.github.io/openosc-panel/)**
 
+[Support the project](Home#support)
+
 - [[Home]]
 - [[Getting Started]]
 - [[The Interface]]
