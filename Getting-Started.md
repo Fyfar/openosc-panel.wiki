@@ -2,8 +2,8 @@
 
 - A ZOYI ZT703S or ZT706S.
 - OpenOSC firmware 0.21.4 or newer. Version 0.21.9 or newer is recommended because the scope runs about three times faster on it. See [[Firmware Compatibility]].
-- Chrome, Edge, Opera or Firefox 151 or newer, on a desktop or laptop. Safari and iPhones/iPads can't connect to serial devices. Android hasn't been tested.
-- A USB cable that carries data. Some cables only charge.
+- For USB: Chrome, Edge, Opera or Firefox 151 or newer, on a desktop or laptop, and a USB cable that carries data (some cables only charge). Safari and iPhones/iPads can't connect to serial devices. Android hasn't been tested.
+- For Wi-Fi: the ZT703S / ZT706S Wireless Module, with OpenOSC 0.22.19 or newer on both the meter and the module. Any browser works, phones and tablets included.
 
 ## Set up the device
 
@@ -29,11 +29,21 @@ When a new version comes out while the panel is open, a message offers **Update*
 
 Once connected, the header shows the model and the firmware version, for example `ZT703S · OpenOSC 0.21.19`. If the device doesn't appear in the list, see [[Troubleshooting]].
 
+The connect screen offers USB, Wi-Fi and Bluetooth when your browser can use them. Bluetooth shows up in Chrome and Edge but doesn't work yet: it waits on a fix in the Wireless Module firmware.
+
+## Connect over Wi-Fi
+
+1. On the meter, turn on **Wi-Fi SCPI** under *Settings → Wireless Module*, and connect the module to your network.
+2. Pick **Wi-Fi** on the connect screen. From the app on GitHub Pages or the downloaded file, this opens the panel your module serves, [`http://openosc.local/panel/`](http://openosc.local/panel/). That page connects over Wi-Fi.
+3. If `openosc.local` doesn't open, use the module's IP address instead, for example `http://192.168.1.50/panel/`.
+
+The module takes one wireless client at a time, and an open USB session takes priority. A dropped connection comes back by itself. Wi-Fi is slower and less precise than USB; see [[Why Is It Slow]].
+
 ## Stay safe
 
 The USB port on these devices is not isolated. Through the cable, the probe ground and the multimeter's COM socket are connected to your computer's ground. If you measure mains or a circuit that isn't referenced to earth while the cable is in, current can flow through your computer. That can destroy it and hurt you. For floating circuits, run the laptop on battery or use an isolated USB hub.
 
-The multimeter view shows a red warning above 60 V DC or 30 V AC, and reminds you to move the red lead after you leave a current range. These are reminders only. They don't protect anything.
+The multimeter view shows a red warning above 60 V DC or 30 V AC (on OpenOSC 0.23.7 or newer, at the thresholds set on the meter), and reminds you to move the red lead after you leave a current range. These are reminders only. They don't protect anything.
 
 ## Still on the stock firmware?
 

@@ -1,10 +1,12 @@
 The multimeter view shows the same reading as the device, in the same format. On top of that you can record readings for up to a week, see them on a chart, get statistics and export everything as CSV.
 
+It has two workspaces. **Live** is the reading with its recording and chart; everything on this page except the last section is about Live. **Test** checks parts against a reference; see [Test (Pass/Fail)](#test-passfail).
+
 ## The reading
 
 The meter sends about three readings a second. `OL` means overload and `----` means no reading; neither of them is counted or recorded. In AC ranges the frequency shows below the main reading.
 
-Two kinds of warning can appear under the digits. A red one shows above 60 V DC or 30 V AC. An amber one shows for two seconds when you switch away from A or mA, to remind you to move the red lead back to the voltage socket. With Relative turned on, the red warning looks at the displayed difference, not the real voltage, so it won't warn when REL hides a high voltage.
+Two kinds of warning can appear under the digits. A red one shows above 60 V DC or 30 V AC. On OpenOSC 0.23.7 or newer it follows the meter's own *Voltage warning* setting instead: on or off, its DC and AC thresholds, and it clears at 95 % of the threshold, as on the meter. An amber one shows for two seconds when you switch away from A or mA, to remind you to move the red lead back to the voltage socket. With Relative turned on, the red warning looks at the displayed difference, not the real voltage, so it won't warn when REL hides a high voltage.
 
 ## Function and range
 
@@ -20,7 +22,9 @@ Changing the function can take a few seconds while the meter settles. That's nor
 
 For type K, the meter measures the temperature itself. It needs to know the temperature at the connector (the cold junction), so type it into **Manual junction °C**. Without it, the meter won't switch to temperature. The junction has to be between −50 and 100 °C; anything else gets a red note and the old value stays.
 
-For types B, E, J, N, R, S and T, the panel works out the temperature from the meter's millivolt reading, using the junction temperature you type into **Junction °C**. Readings outside the range of the chosen type show as `OL`. These extra types haven't been checked against a real J or T probe yet.
+On OpenOSC 0.22.12 or newer, the meter handles every type (K, B, E, J, N, R, S and T) itself, with its own junction setting. A type changed with the meter's keys shows in the panel and stops a running recording. When the meter gives no temperature, a note shows the junction range that type accepts.
+
+On older firmware, the meter only knows type K. For types B, E, J, N, R, S and T the panel works out the temperature from the meter's millivolt reading, using the junction temperature you type into **Junction °C**. Readings outside the range of the chosen type show as `OL`. These extra types haven't been checked against a real J or T probe yet.
 
 The panel uses °F when the device is set to °F.
 
@@ -30,7 +34,7 @@ Nothing is recorded until you press **Start logging**. A recording holds one fun
 
 - If you switch to another function, or between °C and °F, recording stops. You can carry on once you switch back, or clear the data and start fresh.
 - Stopping and starting again adds to the same recording, with a gap where it was stopped.
-- Recording continues in the Generator tab and in a background tab. It stops when you open the Oscilloscope or Bode tab, disconnect, or unplug the cable. Nothing is recorded while the computer sleeps.
+- Recording continues in the Test workspace, in the Generator tab and in a background tab. It stops when you open the Oscilloscope or Bode tab, disconnect, or unplug the cable. Nothing is recorded while the computer sleeps.
 
 ### Start and stop automatically
 
@@ -65,3 +69,17 @@ When you record DC current, **Charge** adds up the mAh or Ah, counted the same w
 ## Export
 
 **CSV** saves one row per recorded reading with its time, function, value and unit. Values are in plain units such as V, A, Ω, F or °C.
+
+## Test (Pass/Fail)
+
+The **Test** workspace sorts parts: resistors, diodes and capacitors. On other functions it offers buttons to switch to one of these three.
+
+1. Type the **Reference** value and the **Tolerance**, in percent or in the function's unit. Values take SI notation, such as `4k7`, `10 µF` or `0.6 V`. The reference has to fit the meter's top range, and the tolerance has to stay under 100 % (or under the reference). A field the panel can't read, or a value outside those limits, turns red and says why.
+2. Put a part on the leads. The verdict reads **MEASURING** until the reading settles, then **PASS** or **FAIL**, with the value and its deviation from the reference. **PLACE PART** means nothing is connected.
+3. Take the part off and put the next one on. Each part becomes one row in **Batch**.
+
+Batch shows how many passed and failed and the yield, and the mean, σ, minimum and maximum of the parts tested. The table lists the latest 50 parts, newest first. **Clear batch** starts over, and **CSV** saves every row.
+
+Tick **Sound** to hear a tone on PASS and on FAIL. It's off each time you open the panel.
+
+Test sends nothing to the meter of its own. A recording that's running keeps going, and the REC badge in the header takes you back to Live. The reference and tolerance are remembered for each function across reloads; the batch isn't.

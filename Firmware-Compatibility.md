@@ -7,10 +7,13 @@ The panel checks the firmware version when it connects and turns on only the fea
 | 0.21.8 | On the ZT703S, fixes the generator output that could stop on its own. The sine limit becomes 223 kHz. |
 | 0.21.9 | Recommended. The scope is about three times faster, short glitches stay visible, and readings come from the device itself. Adds the Files window and XY mode. |
 | 0.21.19 | Adds the Pulse, Runt and Rise/fall triggers. |
+| 0.22.12 | A faster scope. The decoder is set up from the panel. The meter converts every thermocouple type itself. Adds ×20 and ×200 probes. |
+| 0.22.19 | Wi-Fi, with the Wireless Module on the same version or newer. |
+| 0.23.7 | Five more decoder protocols (1-Wire, Modbus RTU, WS2812, IR, MDIO), the Wi-Fi signal level in the status bar, and the multimeter's voltage warning follows the meter's own settings. |
 
-The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19. It hasn't been tried on a real ZT706S yet.
+The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19, and on 0.22 and 0.23 releases. It hasn't been tried on a real ZT706S yet.
 
-The 0.22 versions are pre-releases and haven't been tested with the panel. A few readings may look slightly different from the device's screen on them. Stick to the latest stable release.
+OpenOSC ships new versions often. Use the one marked **Latest** on its releases page.
 
 ## How to update
 
@@ -21,7 +24,8 @@ Download the firmware from the [OpenOSC releases page](https://github.com/bve/Op
 - *Settings → Files & USB* must be on, or the device won't show up.
 - The performance profile must be 200/100. Faster profiles switch USB off.
 - *Display → Swap CH1/CH2* only changes the device's own screen. The panel always shows the physical inputs.
-- The protocol decoder is set up on the device, under *Analyze → Decoder*. The panel shows the results.
+- For Wi-Fi, turn on *Settings → Wireless Module → Wi-Fi SCPI*.
+- On firmware older than 0.22.12, the protocol decoder is set up on the device, under *Analyze → Decoder*. The panel shows the results.
 
 ## Is it the firmware or the panel?
 

@@ -1,4 +1,6 @@
-The oscilloscope view shows both channels on a large 10 × 8 division grid, with the device's measurements, a spectrum (FFT), the protocol decoder, an XY mode and exports.
+The oscilloscope view shows both channels on a large 10 × 8 division grid, with the device's measurements and their statistics, a spectrum (FFT), reference traces, an XY mode and exports.
+
+It has two workspaces: **Trace**, the scope itself, and **Decoder**, the protocol decoder (see [Decoder](#decoder)). Everything else on this page is about Trace.
 
 ## Toolbar
 
@@ -11,10 +13,9 @@ The oscilloscope view shows both channels on a large 10 × 8 division grid, with
 | Auto | Runs the device's Auto Setup. |
 | Cursors | Off, Time, Level or Both. Drag the lines on the plot to read time and voltage differences. |
 | FFT | Opens the spectrum under the trace. |
-| Decode | Shows the device's protocol decoder results as a table. |
 | Dots / Lines | Only in XY: draws each point alone, or joins them. |
-| CSV | Saves the whole capture, not only what's on screen. Long captures make big files. |
-| PNG | Saves a picture of the trace with its settings and main readings. |
+| Export | **CSV** saves the whole capture, not only what's on screen. **PulseView (.sr)** saves it as a sigrok session for PulseView and sigrok-cli. **PNG** saves a picture of the trace with its settings and main readings. Long captures make big files. |
+| Reference | Stores a trace as R1 or R2 to compare with the live signal. See [References](#references). |
 
 ## Keyboard shortcuts
 
@@ -42,7 +43,7 @@ With both channels on, each one gets half the memory and about half the sample r
 
 ## Trigger
 
-You can trigger on an **Edge**, a **Pulse** of a certain width, a **Runt** (a pulse that doesn't reach full height), or a **Rise/fall** time. The last three need OpenOSC 0.21.19 or newer.
+You can trigger on an **Edge**, a **Pulse** of a certain width, a **Runt** (a pulse that doesn't reach full height), or a **Rise/fall** time. The last three need OpenOSC 0.21.19 or newer. A **Video** trigger set on the meter shows in the panel but can only be changed on the meter; picking another type leaves it.
 
 - **Sweep:** Auto shows something even without a trigger, Normal shows only triggered captures, and Single captures once.
 - **Level:** Edge and Pulse have one level. Runt and Rise/fall have a high and a low level, and the one that decides is marked "(trigger)".
@@ -53,9 +54,15 @@ Pulse, Runt and Rise/fall can miss a rare bad pulse among many good ones, becaus
 
 ## Measurements
 
-Below the trace you get frequency, period, Vpp, amplitude, top, base, max, min, mean, RMS, AC RMS, duty cycle, edge count and rise time. On OpenOSC 0.21.9 and newer the device itself measures them, so they match its screen.
+Below the trace is a table of readouts, one row per readout with its **Current**, **Min**, **Max**, **Mean**, **σ** and **n** (how many records it counted). By default it shows the device's own set: frequency, amplitude, Vpp and duty for each channel. Rows of a channel that is off are hidden.
 
-- **FC** is the device's hardware frequency counter. It counts trigger crossings, so it's only right while the trigger level is inside the signal.
+**Measure** opens the list of all 15 readouts for both channels with their current values: frequency, period, Vpp, amplitude, top, base, max, min, mean, RMS, AC RMS, duty cycle, edge count, rise time, and the +Width and −Width of pulses. Tick up to 8. Your choice is remembered. On OpenOSC 0.21.9 and newer the device itself measures most of them, so they match its screen.
+
+- **Statistics** count each new record once. A stopped scope is measured once. They start over when you press **Reset**, change a scope setting (Run, Stop and Single excepted), or switch between Y-T and XY.
+- Readings the device couldn't make are left out, and so are level readings while the signal clips. **n** then shows `kept/all`.
+- **+Width** is the time from a rising to a falling edge at 50 %, **−Width** the other way round. With several pulses on screen you get their mean. A pulse cut off by the edge of the screen isn't counted. Widths come from the trace on screen (up to 1024 points), so a width spanning fewer than 10 points is marked **≈**; use a faster time base for a precise value.
+- **Rise time** is 10 to 90 %. An edge cut off by the screen edge reads `—`.
+- **FC** is the device's hardware frequency counter. It counts trigger crossings, so it's only right while the trigger level is inside the signal. It shows the current value only, without statistics, and keeps measuring the live input while the scope is stopped.
 - **CLIP** means the signal goes beyond the screen's range. Vpp, max, min, top and RMS then read too low. Increase the volts per division.
 
 ## FFT
@@ -70,9 +77,28 @@ The FFT shows the spectrum of one channel. It uses every sample on screen, not j
 
 The scope has no filter against aliasing. A signal faster than half the sample rate shows up at a wrong frequency, and the panel can't tell. To check a peak, change the time base: a real peak stays where it is, and an aliased one moves.
 
-## Decode
+## References
 
-Set up the decoder on the device first, under *Analyze → Decoder*. It supports UART, RS-232, RS-485, DMX512, I2C, SPI, LIN and CAN. Then press **Decode** in the panel. The table lists each decoded event with its time, type, hex and ASCII value, and any errors. The device decodes up to 512 events per capture.
+The **Reference** menu holds two stored traces: **R1** on CH1's scale and **R2** on CH2's.
+
+- **Freeze CH1 as R1** (or CH2 as R2) copies the trace on screen.
+- **Load CSV…** takes back a scope CSV exported from this panel: CH1 goes to R1, CH2 to R2. Other files are refused, and the slots stay as they were.
+- Each slot clears on its own.
+
+References are drawn under the live traces, dimmed and dashed in the channel's colour. They follow the volts per division, time base and position, so you can zoom into them. The channel labels and the PNG name them, and XY hides them. They last across reconnects, but not a reload, and are never sent to the device.
+
+## Decoder
+
+The **Decoder** workspace shows the device's protocol decoder. It reads no trace while it's open; Run/Stop, Single, the channels, Horizontal and Trigger are at hand.
+
+On OpenOSC 0.22.12 or newer you set the decoder up in the panel. **Protocol** lists UART, I²C, SPI, LIN, CAN and CAN FD, RS-232, RS-485/422 and DMX512, and from OpenOSC 0.23.7 also 1-Wire, Modbus RTU, WS2812, IR (NEC) and MDIO. Opening the workspace changes nothing on the device. Picking a protocol switches the decoder on and shows its settings, checked against what the device accepts. **Off** switches it off. Leaving the workspace switches the decoder off too.
+
+On older firmware, set it up on the device under *Analyze → Decoder*. The panel then shows its results.
+
+**Events** lists each decoded event with its start time, kind, ID (when the protocol has one), hex and ASCII value, flags and the protocol's own details. The device decodes up to 512 events per capture.
+
+- Type in the **filter** field to show only events that contain that text in any column but the start time. Case doesn't matter. **Flagged only** shows just the events with errors or flags. The title says how many events are shown.
+- **CSV** saves the device's own result, every event, whatever the filter shows.
 
 ## XY mode
 
@@ -88,14 +114,14 @@ This clock is an ESP32 driving its two DACs into CH1 and CH2.
 - **Time per division** doesn't stretch anything any more. It decides how much time goes into one picture. For vector art, show about one full redraw; for a Lissajous figure, a few periods. With many more periods than that, the figure turns into scribble.
 - **Dots or Lines:** Dots draw each point alone, like the beam of an analog scope. Lines join the points, which also draws a line across every jump from one stroke to the next.
 - When you switch to XY, the panel sets the sweep to Auto and limits the time base to 100 ms per division, as the device does in its own XY mode.
-- Cursors, FFT and Decode are hidden in XY and come back as you left them in Y-T. The measurements stay.
+- Cursors, FFT and references are hidden in XY and come back as you left them in Y-T. The measurements stay.
 - Each picture uses 8192 points per channel, taken at the same moments on both channels. It updates a little slower than the normal trace.
 
 The panel draws XY itself. The device's own screen stays in Y-T.
 
 ## What you see on screen
 
-The trace shows the 10 divisions on screen with up to 1024 points per channel. Short glitches stay visible (on OpenOSC 0.21.9 and newer). You can't zoom into the rest of the capture in the panel, but the CSV contains all of it.
+The trace shows the 10 divisions on screen with up to 1024 points per channel (fewer over Wi-Fi while running). Short glitches stay visible (on OpenOSC 0.21.9 and newer). You can't zoom into the rest of the capture in the panel, but the CSV contains all of it.
 
 The CH1 and CH2 in the panel are the physical inputs. The device's *Swap CH1/CH2* display setting only changes the labels on its own screen.
 

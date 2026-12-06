@@ -10,6 +10,8 @@ Next to them, small badges tell you what's running in the background:
 | ARM (amber) | The multimeter is waiting for its start condition. |
 | GEN (green) | The generator output is on. It shows the shape and frequency; click it to open the generator. |
 
+Under the tabs, the Multimeter and the Oscilloscope have a second row of **workspaces**. See [below](#workspaces).
+
 On the right side of the header:
 
 | Item | What it does |
@@ -22,9 +24,22 @@ On the right side of the header:
 | Palette | Colour theme. See [below](#colour-themes). |
 | ⋮ | **Device info & diagnostics** (sends a few status queries to the console), **Files** (see [below](#files-on-the-device)) and **Disconnect**. |
 
+## Workspaces
+
+A workspace is another way to use the same instrument. Switching between them only changes the screen; the device stays in the same mode.
+
+| Instrument | Workspaces |
+|---|---|
+| Multimeter | **Live** (the reading, recording and chart) and **Test** (Pass/Fail checks of parts, see [Multimeter](Multimeter#test-passfail)) |
+| Oscilloscope | **Trace** (the scope) and **Decoder** (the protocol decoder, see [Oscilloscope](Oscilloscope#decoder)) |
+
+The panel remembers which workspace you had open.
+
 ## The status bar
 
 The left end of the bar at the bottom shows how fast the panel is updating. The right end shows the panel version; please include it when you report a bug.
+
+Over Wi-Fi with OpenOSC 0.23.7 or newer, the bar also shows the module's signal level, for example `−73 dBm (Fair)`. An amber warning appears above it when the signal drops to −81 dBm or weaker, or when the module takes more than a second to answer. Move closer, or raise the Wi-Fi TX power on the meter. You can hide the warning until the next time the signal gets weak.
 
 ## Switching instruments
 
@@ -88,9 +103,11 @@ The palette button picks the colour theme for the whole panel, charts included: 
 The browser remembers how you set up the views:
 
 - the colour theme
-- the scope's cursor mode and which sidebar sections are open
+- the open workspace
+- the scope's cursor mode, which sidebar sections are open and which readouts you picked
 - the FFT window, scale and span
-- the Bode start, stop and points per decade
+- the Bode range and points
+- the Test workspace's reference and tolerance for each function
 - the multimeter chart's time window and a fixed Y range
 
-Device settings such as volts per division or the generator frequency are never saved in the browser. The device keeps them, and the panel reads them when it connects. The multimeter recording has its own crash protection (see [Multimeter](Multimeter#if-the-browser-crashes)). Scope captures, Bode results and the thermocouple junction temperature are gone after a reload.
+Device settings such as volts per division or the generator frequency are never saved in the browser. The device keeps them, and the panel reads them when it connects. The multimeter recording has its own crash protection (see [Multimeter](Multimeter#if-the-browser-crashes)). Scope captures, reference traces, Bode results and the Test batch are gone after a reload.

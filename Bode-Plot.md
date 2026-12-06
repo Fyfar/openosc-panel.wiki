@@ -13,11 +13,15 @@ Gain is CH2 divided by CH1, and phase is the difference between them. CH1 measur
 
 Choose the start frequency, the stop frequency and how many points to measure per decade. The highest frequency the device allows is marked "(max)" in the list. The estimated time shows before you start.
 
+**Custom** lets you type any start and stop frequency and a total number of points (25 to 200) instead. Use it for a narrow span around a resonance, where you need many points close together. Going back to **Presets** widens the range to the nearest list values.
+
 When the sweep starts, the panel sets up the scope and generator itself, so it doesn't matter what you left them on. When it ends, your previous scope and generator settings come back.
 
 During the sweep, each channel's volts per division adapts to the signal, so small signals in a filter's stopband still get measured properly. Each point is plotted at the frequency actually measured on CH1.
 
 While the sweep runs, the instrument tabs and ⋮ → **Files** are greyed out. The sweep needs the device to itself until it has restored your settings.
+
+A lost reply is retried instead of ending the sweep. After a short Wi-Fi drop the sweep waits for the panel to reconnect to the same meter, then carries on. If Wi-Fi stays down too long, the sweep ends and the generator is left on; turn it off in the Generator tab.
 
 **Stop sweep** finishes the current point first, then restores the device. Points at 10 Hz or below take a while, and a line under the progress bar shows how long the current one has been running.
 

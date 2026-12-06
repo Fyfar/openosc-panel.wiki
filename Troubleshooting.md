@@ -11,7 +11,20 @@ Check these in order:
 
 ## "Web Serial is unavailable in this browser"
 
-Your browser can't talk to serial devices. Use Chrome, Edge, Opera or Firefox 151 or newer on a desktop or laptop.
+Your browser can't talk to serial devices. Use Chrome, Edge, Opera or Firefox 151 or newer on a desktop or laptop, or connect over Wi-Fi, which works in any browser.
+
+## Wi-Fi doesn't connect
+
+1. **Wi-Fi SCPI** is on under *Settings → Wireless Module* on the meter, and the module is on your network.
+2. The meter and the module both run OpenOSC 0.22.19 or newer.
+3. No USB session is open, and no other wireless client is connected. The module takes one at a time.
+4. If `http://openosc.local/panel/` doesn't open, use the module's IP address instead (`http://192.168.x.x/panel/`).
+
+In Chrome on a network with IPv6, the first connect to `openosc.local` can take about 5 seconds, because the module doesn't answer Chrome's IPv6 lookup. Opening the module by its IP address connects at once.
+
+## Bluetooth doesn't work
+
+It isn't working yet. The panel shows Bluetooth in Chrome and Edge, but the Wireless Module firmware doesn't send the replies back yet. Use USB or Wi-Fi.
 
 ## The panel warns about the firmware
 
@@ -20,6 +33,8 @@ Your firmware is older than 0.21.4, or the panel couldn't read its version. You 
 ## The connection keeps dropping
 
 Pressing MODE on the device drops USB for a moment, and the panel reconnects by itself, usually within a second or two. If it gives up after 5 seconds with "Device disconnected", the device didn't come back: check the cable and that USB is still on. A loose cable or the computer going to sleep drops the connection too.
+
+Over Wi-Fi, a short drop comes back by itself. If the module doesn't answer for about 17 seconds, the panel closes the link and reconnects. Frequent drops usually mean a weak signal: check the level in the status bar (OpenOSC 0.23.7 or newer), move closer, or raise the Wi-Fi TX power on the meter.
 
 After you click **Disconnect**, the panel stays disconnected on purpose. Click **Connect device** to continue.
 
@@ -58,6 +73,7 @@ The panel refuses firmware upload and Recovery commands (`MMEM:UPL…`, `SYST:RE
 | CH1 and CH2 look swapped | The device's *Swap CH1/CH2* setting only relabels its own screen. The panel always shows the physical inputs. |
 | The generator frequency measures slightly off | Normal. The generator rounds to the nearest frequency it can make. |
 | Temperature won't switch on | Type K needs a junction temperature. Enter it in **Manual junction °C**. |
+| The decoder table is empty | The decoded channel may be off or AC coupled; the Decoder workspace says so and has the switch at hand. Otherwise check that the protocol's settings match the signal. |
 
 ## The scope feels slow
 

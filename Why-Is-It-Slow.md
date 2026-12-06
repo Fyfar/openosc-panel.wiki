@@ -1,4 +1,4 @@
-Most slowness comes from the device, not your computer. Everything travels over a basic USB connection, and the firmware answers one request at a time. Here is what to expect and what you can do about it. The figures were measured on a ZT703S.
+Most slowness comes from the device, not your computer. Everything travels over a basic USB or Wi-Fi connection, and the firmware answers one request at a time. Here is what to expect and what you can do about it. The figures were measured on a ZT703S.
 
 ## The scope
 
@@ -6,11 +6,26 @@ With fast time bases and one channel, the trace updates up to about 25 times a s
 
 Slow time bases are the biggest factor. At 100 ms per division the screen holds a whole second of signal, so a new picture can't arrive more than once a second, and slower settings often take about twice the time shown on screen. Roll mode lets you watch the signal come in instead of waiting for the whole screen.
 
-The amount of data matters too. Lowering *Points / channel* in the Acquisition section gives more updates per second, and a second channel doubles what has to come over USB. With the FFT open, the trace runs roughly 10 to 25 % slower, and in XY mode about 15 % slower, because each picture has 8192 points per channel. Firmware older than OpenOSC 0.21.9 makes the scope about three times slower.
+The amount of data matters too. Lowering *Points / channel* in the Acquisition section gives more updates per second, and a second channel doubles what has to come over USB. With the FFT open, the trace runs roughly 10 to 25 % slower, and in XY mode about 15 % slower, because each picture has 8192 points per channel. Firmware older than OpenOSC 0.21.9 makes the scope about three times slower, and OpenOSC 0.22.12 or newer makes it faster again.
 
 The frame counter on the device's own screen shows how often the device redraws. A still picture can read 1 or 2 fps even when everything works. The status bar at the bottom of the panel shows the real update rate.
 
 Saving a CSV downloads the whole capture, which can take up to about a second on long captures.
+
+## Wi-Fi
+
+Wi-Fi is slower and less precise than USB, because of the limits of the wireless protocol. Expect roughly 70 % of USB's speed, sometimes less.
+
+- A running trace has up to 320 points per channel instead of 1024. A stopped capture and the exports still get the full detail.
+- The FFT analyses the middle part of the screen at full rate instead of all of it, and its notes say how much.
+- Bode sweeps are less accurate than over USB.
+- Readouts update less often.
+- A weak signal causes stalls of a few seconds. With OpenOSC 0.23.7 or newer the status bar shows the signal level and warns when it's weak (see [The Interface](The-Interface#the-status-bar)). Move closer, or raise the Wi-Fi TX power on the meter.
+- While the panel's tab is in the background, the scope reads more slowly to leave the link free. Readouts and statistics keep counting.
+
+If the module doesn't answer for about 17 seconds, the panel closes the link and reconnects by itself.
+
+USB still gives the full speed and accuracy the hardware has.
 
 ## Switching between scope and multimeter
 
@@ -40,7 +55,8 @@ The ZT706S's generator is a separate module, and each change waits for it to con
 
 ## Making it faster
 
-- Update to OpenOSC 0.21.9 or newer.
+- Update to the latest OpenOSC (0.22.12 or newer is the fastest).
+- Use USB rather than Wi-Fi when speed matters.
 - Use one channel when you can.
 - Lower *Points / channel*.
 - Close the FFT when you don't need it.
