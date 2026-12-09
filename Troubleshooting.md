@@ -24,7 +24,7 @@ In Chrome on a network with IPv6, the first connect to `openosc.local` can take 
 
 ## Bluetooth doesn't work
 
-It isn't working yet. The panel shows Bluetooth in Chrome and Edge, but the Wireless Module firmware doesn't send the replies back yet. Use USB or Wi-Fi.
+Bluetooth needs Chrome or Edge, and OpenOSC 0.23.20 or newer on the meter and the Wireless Module. With older module firmware the first connection after pairing works, but a reconnect gets no replies, and a computer that forgot the pairing is refused. Update both, or use USB or Wi-Fi.
 
 ## The panel warns about the firmware
 

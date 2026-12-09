@@ -4,7 +4,7 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 
 - Over USB you need a desktop browser that can talk to serial devices: Chrome, Edge, Opera or Firefox 151+. Safari and iPhones/iPads can't. Android hasn't been tested. Over Wi-Fi any browser works.
 - Wi-Fi is slower and less precise than USB (see [[Why Is It Slow]]), and the module takes one wireless client at a time.
-- Bluetooth doesn't work yet. It waits on a fix in the Wireless Module firmware.
+- Bluetooth needs OpenOSC 0.23.20 or newer on the Wireless Module. Older module firmware answers only the first connection after pairing. Like Wi-Fi, it is slower than USB.
 - One device per tab, and one tab per device.
 - The scope and the multimeter never run at the same time.
 - The USB port isn't isolated from the probes.
