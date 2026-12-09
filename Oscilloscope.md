@@ -16,7 +16,7 @@ It has two workspaces: **Trace**, the scope itself, and **Decoder**, the protoco
 | Cursors | Off, Time, Level or Both. Drag the lines on the plot to read time and voltage differences. |
 | FFT | Opens the spectrum under the trace. |
 | Dots / Lines | Only in XY: draws each point alone, or joins them. |
-| Export | **CSV** saves the whole capture, not only what's on screen. **PulseView (.sr)** saves it as a sigrok session for PulseView and sigrok-cli. **PNG** saves a picture of the trace with its settings and main readings. Long captures make big files. |
+| Export | **CSV** saves the whole capture, not only what's on screen. **PulseView (.sr)** saves it as a sigrok session for PulseView and sigrok-cli. **PNG** saves a picture of the trace with its settings, main readings and cursor values. Long captures make big files. |
 | Reference | Stores a trace as R1 or R2 to compare with the live signal. See [References](#references). |
 
 ## Keyboard shortcuts
@@ -97,7 +97,7 @@ On OpenOSC 0.22.12 or newer you set the decoder up in the panel. **Protocol** li
 
 On older firmware, set it up on the device under *Analyze → Decoder*. The panel then shows its results.
 
-**Events** lists each decoded event with its start time, kind, ID (when the protocol has one), hex and ASCII value, flags and the protocol's own details. The device decodes up to 512 events per capture.
+**Events** lists each decoded event with its start time, kind, ID (when the protocol has one), hex and ASCII value, flags and the protocol's own details. Long hex values wrap 16 bytes a line. For WS2812 each LED shows its number and its colour as a swatch and `#RRGGBB`; the filter finds `led 12` or a colour. The device decodes up to 512 events per capture.
 
 - Type in the **filter** field to show only events that contain that text in any column but the start time. Case doesn't matter. **Flagged only** shows just the events with errors or flags. The title says how many events are shown.
 - **CSV** saves the device's own result, every event, whatever the filter shows.
@@ -123,7 +123,9 @@ The panel draws XY itself. The device's own screen stays in Y-T.
 
 ## What you see on screen
 
-The trace shows the 10 divisions on screen with up to 1024 points per channel (fewer over Wi-Fi while running). Short glitches stay visible (on OpenOSC 0.21.9 and newer). You can't zoom into the rest of the capture in the panel, but the CSV contains all of it.
+The trace shows the 10 divisions on screen with up to 1024 points per channel (fewer over Wi-Fi and Bluetooth while running). Short glitches stay visible (on OpenOSC 0.21.9 and newer). A stopped capture can be zoomed and panned with the mouse wheel and a drag (cursors off); the CSV contains all of it.
+
+When samples sit more than a pixel apart (fast time bases, or zoomed in), the panel draws the curve between them as the meter does: **Sinc** by default, or **Spline** or **Linear** under *Acquisition → Interpolation*. The Acquisition summary shows the mode when it isn't Sinc. It only changes the picture: measurements, cursors, FFT and exports use the samples themselves. Sinc rings a little at sharp edges, as on the meter.
 
 The CH1 and CH2 in the panel are the physical inputs. The device's *Swap CH1/CH2* display setting only changes the labels on its own screen.
 

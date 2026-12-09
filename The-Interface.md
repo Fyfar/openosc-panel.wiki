@@ -104,7 +104,7 @@ The browser remembers how you set up the views:
 
 - the colour theme
 - the open workspace
-- the scope's cursor mode, which sidebar sections are open and which readouts you picked
+- the scope's cursor mode, trace interpolation, which sidebar sections are open and which readouts you picked
 - the FFT window, scale and span
 - the Bode range and points
 - the Test workspace's reference and tolerance for each function

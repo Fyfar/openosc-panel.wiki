@@ -16,8 +16,8 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 
 ## Oscilloscope
 
-- You can't zoom into the part of a capture that's off screen. The CSV export has all of it.
-- There's no maths channel or persistence display. Two reference traces at most, and they don't survive a reload.
+- Only a stopped capture can be zoomed. When zoomed in to a few samples, the gaps at the very edges of the screen are drawn with Spline or Linear where the meter draws Sinc.
+- There's no persistence display. MATH is one channel (CH1 with CH2). Two reference traces at most, and they don't survive a reload.
 - XY mode has no cursors, persistence or zoom, and no readings taken from the picture itself.
 - Bandwidth limit, channel invert and the device's display settings can't be changed from the panel.
 - Pulse, Runt and Rise/fall triggers can miss a rare event among many normal ones.

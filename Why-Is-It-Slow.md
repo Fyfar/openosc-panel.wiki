@@ -16,8 +16,8 @@ Saving a CSV downloads the whole capture, which can take up to about a second on
 
 Wi-Fi is slower and less precise than USB, because of the limits of the wireless protocol. Expect roughly 70 % of USB's speed, sometimes less.
 
-- A running trace has up to 320 points per channel instead of 1024. A stopped capture and the exports still get the full detail.
-- The FFT analyses the middle part of the screen at full rate instead of all of it, and its notes say how much.
+- A running trace has up to 320 points per channel instead of 1024 (512 over Bluetooth). A stopped capture and the exports still get the full detail.
+- While running, the FFT analyses the middle part of the screen at full rate instead of all of it, and its notes say how much. Stopped, it reads the whole screen, as over USB.
 - Bode sweeps are less accurate than over USB.
 - Readouts update less often.
 - A weak signal causes stalls of a few seconds. With OpenOSC 0.23.7 or newer the status bar shows the signal level and warns when it's weak (see [The Interface](The-Interface#the-status-bar)). Move closer, or raise the Wi-Fi TX power on the meter.
