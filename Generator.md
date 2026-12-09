@@ -23,6 +23,8 @@ Square waves also have a duty cycle. **Output** turns the signal on and off. **R
 | Lowest frequency | 1 mHz | 1 Hz |
 | Duty cycle | 0 to 100 % in 0.5 % steps | 1 to 100 % in 0.1 % steps |
 
+The ZT702S plays a square wave only, from 0.1 Hz to 5 MHz with a duty cycle of 0 to 100 % in 0.5 % steps, at a fixed logic level of about 3 V. The other shapes are greyed out.
+
 ## Output level on the ZT703S
 
 The ZT703S sets its level with presets called Dedicated, Low and High. You can also pick Custom and set the low and high levels with the two sliders. Each slider stops at the other one, because the device refuses a low level above the high level. Square waves can use Factory or PWM drive.

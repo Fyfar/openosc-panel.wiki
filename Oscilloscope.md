@@ -1,5 +1,7 @@
 The oscilloscope view shows both channels on a large 10 × 8 division grid, with the device's measurements and their statistics, a spectrum (FFT), reference traces, an XY mode and exports.
 
+On the one-channel ZT702S, CH2 and everything that needs it (XY, MATH, phase and delay) are greyed out. See [[Limitations]].
+
 It has two workspaces: **Trace**, the scope itself, and **Decoder**, the protocol decoder (see [Decoder](#decoder)). Everything else on this page is about Trace.
 
 ## Toolbar

@@ -1,5 +1,7 @@
 The Bode tab measures how a circuit responds across frequency: a filter, an amplifier or a network. The panel steps the generator from one frequency to the next and measures gain and phase at each point. The device's own Bode function can't be driven over USB, so the panel runs the sweep itself.
 
+The ZT702S has no Bode: it has no sine and no CH2, so the tab is greyed out.
+
 ## Wiring
 
 ```

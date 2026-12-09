@@ -51,6 +51,10 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 - On the ZT706S, switching shapes doesn't lower the amplitude for you. Too high an amplitude turns red and the device refuses it.
 - The real output frequency can differ slightly from the one shown.
 
+## ZT702S
+
+The ZT702S / XE-702S has one input and a square-only generator, so these stay on screen, greyed out, with a tooltip saying why: CH2, MATH, XY, interleave, the I²C, SPI and MDIO decoders, decoder sources other than CH1, the phase and delay readouts, every generator shape but Square, and the Bode tab. The generator puts out a fixed logic level of about 3 V, from 0.1 Hz to 5 MHz. Memory depth goes up to 32K. Loading a two-channel CSV as a reference fills R1 only. The port's equivalent-time mode can only be set on the meter.
+
 ## ZT706S
 
 Nobody has tried the panel on a real ZT706S yet. It's built to the firmware's specifications and should work, but expect rough edges. If you own one, [please report](https://github.com/Fyfar/openosc-panel/issues/new/choose) what works and what doesn't.
