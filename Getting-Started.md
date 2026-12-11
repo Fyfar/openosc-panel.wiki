@@ -29,7 +29,7 @@ When a new version comes out while the panel is open, a message offers **Update*
 
 Once connected, the header shows the model and the firmware version, for example `ZT703S · OpenOSC 0.21.19`. If the device doesn't appear in the list, see [[Troubleshooting]].
 
-The connect screen offers USB, Wi-Fi and Bluetooth when your browser can use them. Bluetooth shows up in Chrome and Edge and needs OpenOSC 0.23.20 or newer on the meter and the Wireless Module.
+The connect screen offers USB, Wi-Fi and Bluetooth when your browser can use them. Bluetooth shows up in Chrome and Edge (on iPhone and iPad, in the free Bluefy browser) and needs OpenOSC 0.23.20 or newer on the meter and the Wireless Module.
 
 ## Connect over Wi-Fi
 
