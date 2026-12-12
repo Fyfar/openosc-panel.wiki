@@ -106,7 +106,8 @@ The browser remembers how you set up the views:
 - the open workspace
 - the scope's cursor mode, trace interpolation, which sidebar sections are open and which readouts you picked
 - the FFT window, scale and span
-- the Bode range and points
+- the Bode range and points, and the Impedance series R
+- the scope's persistence time
 - the Test workspace's reference and tolerance for each function
 - the multimeter chart's time window and a fixed Y range
 

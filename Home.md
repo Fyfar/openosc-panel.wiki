@@ -1,4 +1,4 @@
-OpenOSC Panel lets you use a ZOYI ZT703S, ZT702S or ZT706S from your web browser. You get the multimeter, oscilloscope, signal generator and a Bode plotter on your computer screen, over a USB cable or over Wi-Fi with the Wireless Module. There is nothing to install, and your measurements stay on your computer.
+OpenOSC Panel lets you use a ZOYI ZT703S, ZT702S or ZT706S from your web browser. You get the multimeter, oscilloscope, signal generator and a Bode plotter with an impedance analyzer on your computer screen, over a USB cable or over Wi-Fi with the Wireless Module. There is nothing to install, and your measurements stay on your computer.
 
 The device has to run the [OpenOSC](https://github.com/bve/OpenOSC) firmware. The stock ZOYI firmware can't be controlled over USB.
 

@@ -2,6 +2,8 @@ The Bode tab measures how a circuit responds across frequency: a filter, an ampl
 
 The ZT702S has no Bode: it has no sine and no CH2, so the tab is greyed out.
 
+It has two workspaces: **Sweep**, gain and phase of a circuit, and **Impedance**, the impedance of a single part (see [Impedance](#impedance)). They share the sweep settings, and each keeps its own result.
+
 ## Wiring
 
 ```
@@ -61,3 +63,36 @@ Keep in mind:
 The sweep uses a sine only. The top frequency is 223 kHz on the ZT703S (344 kHz on firmware before 0.21.8), and up to 10 MHz on the ZT706S depending on amplitude.
 
 Low frequencies take a long time, about 20 seconds per point at 1 Hz. See [[Why Is It Slow]].
+
+## Impedance
+
+The **Impedance** workspace measures a capacitor, an inductor or a resistor across frequency, like a simple LCR meter that sweeps.
+
+```
+generator ──┬── R (known) ──┬── part ── ground
+            └── CH1         └── CH2
+```
+
+Put a resistor you know in series with the part, CH1 before the resistor, CH2 at the part. Measure the resistor with the multimeter and type that value in **Series R** (1 Ω to 1 MΩ, remembered). A new value recalculates the result without a new sweep.
+
+The chart shows |Z| in ohms and its phase. Under it: the series resonance (where the phase crosses 0°), |Z| there (about the ESR), and how many points are reliable.
+
+Hover a point, or turn on **Cursors A B**, to read the series model there:
+
+- a capacitive point: Rs (the ESR), X, C and D
+- an inductive point: Rs, X, L and Q
+
+A capacitor above its self-resonance reads as an inductor: that L is its lead inductance.
+
+**Pick R near the |Z| you expect.** Points above 10 R, or more than 40 dB under CH1, are drawn dimmed. When R is far off, a line under the results suggests a better one, or says to split the sweep when |Z| changes too much for any single R.
+
+**Low losses show as limits.** The two channels differ slightly in gain and phase, and that error lands mostly in Rs. Where the measured loss is smaller than that error, Rs, D and Q read as bounds, like `Rs < 13.9 Ω` or `Q > 27`. At best (R close to |X|) that's about 4 % of |X|; with R far below |Z| it grows quickly. A good film capacitor or a high-Q coil will read as a bound; a worn electrolytic shows its real ESR. The device's gain calibration (*Scope calibration → Gain*, for the ranges you use) tightens these limits and raises the |Z| ceiling below.
+
+**Export CSV** saves every point: |Z|, phase, Rs, X, C, L, whether the point is reliable and whether its loss is above the limit. The series R is in the file name.
+
+Keep in mind:
+
+- The scope input (1 MΩ and about 150 pF on a ×1 probe) sits across the part: above about 100 kΩ you partly measure the probe. ×10 probes help.
+- The inputs are AC coupled, so there's no DC resistance point.
+- |Z| can't read much above about 59 R, however large the part's impedance is (the ceiling).
+- On a ZT703S, a 5.9 mH coil read within 2 % of its value from 100 Hz to 2.4 kHz, and 3 % from an LCR meter's reading at 1 kHz.

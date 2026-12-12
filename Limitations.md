@@ -17,8 +17,8 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 ## Oscilloscope
 
 - Only a stopped capture can be zoomed. When zoomed in to a few samples, the gaps at the very edges of the screen are drawn with Spline or Linear where the meter draws Sinc.
-- There's no persistence display. MATH is one channel (CH1 with CH2). Two reference traces at most, and they don't survive a reload.
-- XY mode has no cursors, persistence or zoom, and no readings taken from the picture itself.
+- MATH is one channel (CH1 with CH2). Two reference traces at most, and they don't survive a reload.
+- XY mode has no cursors, persistence, frame history or zoom, and no readings taken from the picture itself.
 - Bandwidth limit, channel invert and the device's display settings can't be changed from the panel.
 - Pulse, Runt and Rise/fall triggers can miss a rare event among many normal ones.
 - The decoder table only shows what the device decoded, up to 512 events. Setting up the protocol from the panel needs OpenOSC 0.22.12 or newer. There's no decoder lane drawn over the trace.
@@ -36,6 +36,7 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 - No DC gain, because the inputs are AC coupled during a sweep.
 - Slow below 10 Hz: about 20 seconds per point at 1 Hz.
 - No averaging and no calibration file.
+- Impedance: no through or open correction and no parallel model. Low ESR, high Q and low D read as limits, not values. Above about 100 kΩ the scope input loads the part.
 - Not yet checked far below −40 dB, below 1 Hz, or on circuits other than RC filters.
 
 ## Multimeter

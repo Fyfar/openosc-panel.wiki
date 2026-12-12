@@ -17,7 +17,7 @@ It has two workspaces: **Trace**, the scope itself, and **Decoder**, the protoco
 | FFT | Opens the spectrum under the trace. |
 | Dots / Lines | Only in XY: draws each point alone, or joins them. |
 | Export | **CSV** saves the whole capture, not only what's on screen. **PulseView (.sr)** saves it as a sigrok session for PulseView and sigrok-cli. **PNG** saves a picture of the trace with its settings, main readings and cursor values. Long captures make big files. |
-| Reference | Stores a trace as R1 or R2 to compare with the live signal. See [References](#references). |
+| History | **Persistence** keeps old traces fading on screen, **Clear frame history** forgets the stored frames, and **References** stores a trace as R1 or R2. See [Frame history and persistence](#frame-history-and-persistence) and [References](#references). |
 
 ## Keyboard shortcuts
 
@@ -30,6 +30,8 @@ You can run the scope from the keyboard and keep both hands near the probes:
 | ← / → | Time per division down / up |
 | ↓ / ↑ | Volts per division down / up, on the chosen channel |
 | 1 / 2 | Chooses CH1 or CH2 for the arrow keys |
+| , / . | Stopped: an older / newer frame from the history |
+| Home / End | Stopped: the oldest frame kept / back to the last one |
 
 The keyboard icon in the toolbar lists them too. The keys do nothing while you type in a field, while a dialog is open, or when you hold Ctrl, Alt, Shift or Cmd. A focused slider keeps its own arrow keys.
 
@@ -79,9 +81,15 @@ The FFT shows the spectrum of one channel. It uses every sample on screen, not j
 
 The scope has no filter against aliasing. A signal faster than half the sample rate shows up at a wrong frequency, and the panel can't tell. To check a peak, change the time base: a real peak stays where it is, and an aliased one moves.
 
+## Frame history and persistence
+
+**Frame history:** the panel keeps the last 100 frames it fetched. While the scope is stopped, the buttons at the bottom left of the plot (or `,` `.` Home End) step back through them. Readouts, MATH, references and the PNG follow the frame shown; statistics, the frequency counter, FFT and the CSV stay on the last capture. Run, Single, Roll and XY go back to live. The history survives volts per division, time base and trigger changes, and clears when a channel is switched on or off, the MATH operation changes, or with **Clear frame history**. These are the frames the panel received, not every capture the device made.
+
+**Persistence** (History → Persistence: 0.25 s to 10 s, or ∞) keeps earlier traces on screen, fading like on the device, brighter where the trace passes more often. It is the panel's own, so the device's setting isn't changed. It clears on any setting change, is off in Roll and hidden in XY.
+
 ## References
 
-The **Reference** menu holds two stored traces: **R1** on CH1's scale and **R2** on CH2's.
+The **References** menu (in History) holds two stored traces: **R1** on CH1's scale and **R2** on CH2's.
 
 - **Freeze CH1 as R1** (or CH2 as R2) copies the trace on screen.
 - **Load CSV…** takes back a scope CSV exported from this panel: CH1 goes to R1, CH2 to R2. Other files are refused, and the slots stay as they were.
