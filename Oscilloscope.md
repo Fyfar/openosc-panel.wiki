@@ -8,7 +8,7 @@ It has two workspaces: **Trace**, the scope itself, and **Decoder**, the protoco
 
 | Button | What it does |
 |---|---|
-| Y-T / XY | Switches the plot between voltage over time and CH2 against CH1. See [XY mode](#xy-mode). |
+| Y-T / XY | Switches the plot between voltage over time and one signal against another. See [XY mode](#xy-mode). |
 | Run / Stop | Starts or freezes the capture. |
 | Single | Waits for one trigger, captures, then stops. |
 | Force | Triggers right away. It only shows while the scope is waiting for a trigger. |
@@ -119,15 +119,34 @@ XY plots CH2 (up and down) against CH1 (left and right) instead of against time.
 This clock is an ESP32 driving its two DACs into CH1 and CH2.
 
 - **Turn it on** with **Y-T / XY** in the toolbar. Both channels must be on, and you need OpenOSC 0.21.9 or newer. Turning a channel off goes back to Y-T.
-- **Size and position:** CH1's volts per division and offset set the horizontal size and position, CH2's the vertical ones. The grid divisions are square in XY, so a circle stays round.
+- **Axes:** X and Y each show CH1, CH2 or MATH (CH1 on X and CH2 on Y by default). MATH can't be picked while it's off or slower than 100 ms per division; if it becomes unavailable, the axes go back to CH1 and CH2.
+- **Size and position:** the volts per division and offset of the signal on each axis set its size and position. The grid divisions are square in XY, so a circle stays round.
 - **Off-centre picture:** a signal that only goes from 0 to 3.3 V, like an ESP32 DAC, sits in one corner. Set each channel's offset to about −1.65 V (DC coupling) to centre it.
 - **Time per division** doesn't stretch anything any more. It decides how much time goes into one picture. For vector art, show about one full redraw; for a Lissajous figure, a few periods. With many more periods than that, the figure turns into scribble.
 - **Dots or Lines:** Dots draw each point alone, like the beam of an analog scope. Lines join the points, which also draws a line across every jump from one stroke to the next.
 - When you switch to XY, the panel sets the sweep to Auto and limits the time base to 100 ms per division, as the device does in its own XY mode.
 - Cursors, FFT and references are hidden in XY and come back as you left them in Y-T. The measurements stay.
 - Each picture uses 8192 points per channel, taken at the same moments on both channels. It updates a little slower than the normal trace.
+- **Reading a point:** hover over the curve (tap it on a touch screen) to read X and Y there, and V ÷ I when one axis is a current. The value is the nearest point averaged with its neighbours in time, which steadies a noisy trace.
 
 The panel draws XY itself. The device's own screen stays in Y-T.
+
+### Curve tracer
+
+The curve tracer plots a component's current against its voltage: a diode's knee, an LED's forward voltage, a resistor's straight line.
+
+**Wiring:** generator output → CH1 → resistor R → CH2 → the part → ground. The scope's ground, both probes' grounds and the generator share one ground.
+
+1. In XY press **Curve trace**. It turns MATH on as **CH1 − CH2 ÷ R** (the current through R, in amperes), sets X to CH2 (the part's voltage) and Y to MATH, puts both channels on DC at the same volts per division, and sets the generator to a 20 Hz triangle over its full range. It never turns the generator output on: if the output is off, a note says so with an **Output on** button.
+2. Type the resistor's measured value in MATH's **÷ R** field. The panel remembers it. MATH ÷ R works in Y-T too.
+3. Hover the curve to read voltage, current and V ÷ I.
+
+**Limits:**
+- The bare generator sweeps one direction only: about 0–2.6 V on the ZT703S, 0 to the set amplitude on the ZT706S. Blue and white LEDs (about 2.7 V and up) need a buffer or amplifier before R. A buffer is otherwise optional and needs no setting.
+- Pick R near the part's resistance. The current is the small difference between two large readings, so a small drop across R magnifies any difference between CH1 and CH2.
+- Run the meter's Scope **Zero** and **DC Gain** calibration for both channels at the volts per division in use. On the bench, the Zero calibration alone took a 2.2 kΩ reading from 8 % low to 2 % low.
+- Read V ÷ I toward the top of the sweep. Near 0 V the current is tiny and the reading jumps.
+- Check the scope's input rating and set the probe ratio when an amplifier drives larger voltages.
 
 ## What you see on screen
 

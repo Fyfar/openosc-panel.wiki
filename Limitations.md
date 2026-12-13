@@ -18,7 +18,8 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 
 - Only a stopped capture can be zoomed. When zoomed in to a few samples, the gaps at the very edges of the screen are drawn with Spline or Linear where the meter draws Sinc.
 - MATH is one channel (CH1 with CH2). Two reference traces at most, and they don't survive a reload.
-- XY mode has no cursors, persistence, frame history or zoom, and no readings taken from the picture itself.
+- XY mode has no cursors, persistence, frame history or zoom. Its only reading is the value at the pointer.
+- The curve tracer sweeps one direction only with the bare generator (ZT703S about 0–2.6 V), and its current is only as good as the CH1/CH2 match: about ±30 µA of noise with R = 98 Ω, and a few % on parts much larger than R unless both channels are calibrated.
 - Bandwidth limit, channel invert and the device's display settings can't be changed from the panel.
 - Pulse, Runt and Rise/fall triggers can miss a rare event among many normal ones.
 - The decoder table only shows what the device decoded, up to 512 events. Setting up the protocol from the panel needs OpenOSC 0.22.12 or newer. There's no decoder lane drawn over the trace.
