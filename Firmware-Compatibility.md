@@ -11,8 +11,10 @@ The panel checks the firmware version when it connects and turns on only the fea
 | 0.22.19 | Wi-Fi, with the Wireless Module on the same version or newer. |
 | 0.23.7 | Five more decoder protocols (1-Wire, Modbus RTU, WS2812, IR, MDIO), the Wi-Fi signal level in the status bar, and the multimeter's voltage warning follows the meter's own settings. |
 | 0.23.20 | Bluetooth, with the Wireless Module on the same version or newer: reconnects keep working and a forgotten pairing can be redone. |
+| 0.23.28 | Scope calibration from the panel (⋮ → Scope calibration), and the scope's Peak / HD mean / Auto samples. |
+| 0.23.30 | The meter measures each Bode and impedance point itself, from every sample: faster sweeps, and as precise over Wi-Fi and Bluetooth as over USB. |
 
-The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19, and on 0.22 and 0.23 releases. It hasn't been tried on a real ZT706S yet. The ZT702S runs its own [port of OpenOSC](https://github.com/bve/OpenOSC-ZT702S/releases), 0.23.19-702s or newer, tested on an XE-702S.
+The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19, and on 0.22 and 0.23 releases. A ZT706S owner reported it working. The ZT702S runs its own [port of OpenOSC](https://github.com/bve/OpenOSC-ZT702S/releases), 0.23.19-702s or newer, tested on an XE-702S.
 
 OpenOSC ships new versions often. Use the one marked **Latest** on its releases page.
 

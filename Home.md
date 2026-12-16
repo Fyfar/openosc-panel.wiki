@@ -20,7 +20,7 @@ If you're new, read [[Getting Started]] first, then [[The Interface]]. Each inst
 - Only one browser tab can talk to the device.
 - A reload brings back your multimeter recording, your colour theme and how you had the views set up. Scope captures and Bode results don't come back, so export them before you close the tab. See [what a reload keeps](The-Interface#what-a-reload-keeps).
 - The panel can only go as fast as the device answers, and Wi-Fi is slower than USB. If something feels slow, [[Why Is It Slow]] explains what to expect and what helps.
-- The ZT703S is tested. The one-channel ZT702S works with its [OpenOSC port](https://github.com/bve/OpenOSC-ZT702S), see [[Limitations]]. The ZT706S should work, but nobody has tried it on a real device yet, so reports are very welcome.
+- The ZT703S is tested. The one-channel ZT702S works with its [OpenOSC port](https://github.com/bve/OpenOSC-ZT702S), see [[Limitations]]. A ZT706S owner reported it working with the panel; more reports from ZT706S and ZT702S owners are very welcome.
 
 ## More help
 

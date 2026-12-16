@@ -21,7 +21,7 @@ Choose the start frequency, the stop frequency and how many points to measure pe
 
 When the sweep starts, the panel sets up the scope and generator itself, so it doesn't matter what you left them on. When it ends, your previous scope and generator settings come back.
 
-During the sweep, each channel's volts per division adapts to the signal, so small signals in a filter's stopband still get measured properly. Each point is plotted at the frequency actually measured on CH1.
+During the sweep, each channel's volts per division adapts to the signal, so small signals in a filter's stopband still get measured properly. From OpenOSC 0.23.30 the meter measures each point itself, from every sample of its capture, and the point is plotted at the frequency you asked for (the generator is within 0.01 % of it). On older firmware the panel measures it and plots it at the frequency found on CH1.
 
 While the sweep runs, the instrument tabs and ⋮ → **Files** are greyed out. The sweep needs the device to itself until it has restored your settings.
 
@@ -50,7 +50,7 @@ Turn on **Cursors A B** to place two lines on the chart. Drag them (they snap to
 
 On a ZT703S without calibration, the gain is within about 0.2 dB and the phase within 0.5° when both channels use the same volts per division. When they use different ranges, which is usual for a filter, the gain can be off by up to 0.5 dB.
 
-You can make it much better by running the device's own gain calibration (*Scope calibration → Gain*) for the ranges you use. After that it measured within 0.1 dB down to −40 dB.
+You can make it much better by running the device's own gain calibration for the ranges you use, from the panel (⋮ → **Scope calibration**, OpenOSC 0.23.28 or newer) or on the meter (*Scope calibration → Gain*). After that it measured within 0.1 dB down to −40 dB.
 
 Keep in mind:
 

@@ -18,7 +18,7 @@ Wi-Fi is slower and less precise than USB, because of the limits of the wireless
 
 - A running trace has up to 320 points per channel instead of 1024 (512 over Bluetooth). A stopped capture and the exports still get the full detail.
 - While running, the FFT analyses the middle part of the screen at full rate instead of all of it, and its notes say how much. Stopped, it reads the whole screen, as over USB.
-- Bode sweeps are less accurate than over USB.
+- Bode sweeps are less accurate than over USB on firmware older than 0.23.30. From 0.23.30 they're as accurate.
 - Readouts update less often.
 - A weak signal causes stalls of a few seconds. With OpenOSC 0.23.7 or newer the status bar shows the signal level and warns when it's weak (see [The Interface](The-Interface#the-status-bar)). Move closer, or raise the Wi-Fi TX power on the meter.
 - While the panel's tab is in the background, the scope reads more slowly to leave the link free. Readouts and statistics keep counting.
@@ -46,6 +46,8 @@ For each point, the panel waits for the circuit to settle and then captures the 
 | 1 kHz and up | under a second |
 | 10 Hz | a few seconds |
 | 1 Hz | about 20 seconds |
+
+From OpenOSC 0.23.30 a point from 100 Hz up takes about 0.25 s over USB: 168 points from 100 Hz to 223 kHz in about 45 seconds.
 
 Every decade lower makes each point about ten times slower, so the lowest decade usually takes most of the sweep. The estimated time before you start is usually close. To save time, start the sweep only as low as you need, and try fewer points per decade for a first look.
 

@@ -24,12 +24,14 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 - Pulse, Runt and Rise/fall triggers can miss a rare event among many normal ones.
 - The decoder table only shows what the device decoded, up to 512 events. Setting up the protocol from the panel needs OpenOSC 0.22.12 or newer. There's no decoder lane drawn over the trace.
 - On firmware older than 0.21.9, very short glitches can disappear from the trace.
+- HD mean and Auto (*Acquisition → Samples*) update only a few times a second over Wi-Fi. Auto can switch between Peak and HD mean a little apart from the meter's own screen.
+- Scope calibration: at 50 mV/div and below the meter often reports the input *unstable* when the run is started from the panel.
 
 ## FFT
 
 - One channel at a time, updated about twice a second.
 - No protection against aliasing: signals faster than half the sample rate show up at the wrong frequency.
-- No THD, harmonic list, averaging or peak hold.
+- No averaging or peak hold. THD counts harmonics 2 to 10.
 
 ## Bode
 
@@ -37,6 +39,7 @@ This page lists what the panel can't do, so you can tell a known gap from a bug.
 - No DC gain, because the inputs are AC coupled during a sweep.
 - Slow below 10 Hz: about 20 seconds per point at 1 Hz.
 - No averaging and no calibration file.
+- From OpenOSC 0.23.30, a point whose CH2 is too weak for the meter to measure (about −50 dB and below) is skipped instead of plotted.
 - Impedance: no through or open correction and no parallel model. Low ESR, high Q and low D read as limits, not values. Above about 100 kΩ the scope input loads the part.
 - Not yet checked far below −40 dB, below 1 Hz, or on circuits other than RC filters.
 
@@ -59,4 +62,4 @@ The ZT702S / XE-702S has one input and a square-only generator, so these stay on
 
 ## ZT706S
 
-Nobody has tried the panel on a real ZT706S yet. It's built to the firmware's specifications and should work, but expect rough edges. If you own one, [please report](https://github.com/Fyfar/openosc-panel/issues/new/choose) what works and what doesn't.
+A ZT706S owner reported the panel working on their meter. It's tested less than the ZT703S, so if something doesn't work on yours, [please report it](https://github.com/Fyfar/openosc-panel/issues/new/choose).

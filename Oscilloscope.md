@@ -42,8 +42,15 @@ The panel on the right has CH1, CH2, Horizontal, Trigger and Acquisition section
 - **Channels:** on or off, volts per division, DC or AC coupling, probe ratio and offset. Set the probe ratio to match the switch on your probe, or every voltage will be off by that factor.
 - **Horizontal:** time per division (10 ns to 20 s), position, and Roll mode for slow time bases.
 - **Acquisition:** memory depth, how many points the panel fetches per frame, and the current sample rate. On CH1 alone, interleave can double the sample rate. If you turn it on and it doesn't take effect, the panel says why.
+- **Samples** (in Acquisition, OpenOSC 0.23.28 or newer), the same setting as on the meter: **Peak** draws the lowest and highest sample of each point, so no glitch is lost. **HD mean** draws their average, a clean, thin trace of a noisy signal. **Auto** picks between them as the meter does. The channel label shows HD, aHD or aPk when it isn't Peak. HD mean is best over USB; over Wi-Fi it updates a few times a second.
 
 With both channels on, each one gets half the memory and about half the sample rate.
+
+## Scope calibration
+
+⋮ → **Scope calibration** (OpenOSC 0.23.28 or newer) runs the meter's own calibration from the panel. For **gain**, pick a channel and volts per division, enter the reference voltage you'll put on the probe tip (a cell only offers *Calibrate* when it fits that range), then follow the steps: ground the tip, apply the reference, review and save. **Hardware zero** does both channels at once with the tip grounded. Each cell shows the error before and after, and what the meter has stored (*factory* for a range never calibrated). The live view pauses while the dialog is open.
+
+Calibrating the ranges you use makes Bode and impedance more accurate, and the curve tracer's current too.
 
 ## Trigger
 
