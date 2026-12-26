@@ -36,6 +36,8 @@ Pressing MODE on the device drops USB for a moment, and the panel reconnects by 
 
 Over Wi-Fi, a short drop comes back by itself. If the module doesn't answer for about 17 seconds, the panel closes the link and reconnects. Frequent drops usually mean a weak signal: check the level in the status bar (OpenOSC 0.23.7 or newer), move closer, or raise the Wi-Fi TX power on the meter.
 
+Over Bluetooth, the panel waits up to 30 seconds for the meter to come back.
+
 After you click **Disconnect**, the panel stays disconnected on purpose. Click **Connect device** to continue.
 
 If the panel hangs while connecting after a reload, unplug the device and plug it back in.
@@ -70,7 +72,7 @@ The panel refuses firmware upload and Recovery commands (`MMEM:UPL…`, `SYST:RE
 | CLIP is showing | The signal goes off screen and readings come out low. Increase the volts per division. |
 | Voltages are ten times off | The probe ratio in the panel doesn't match the switch on the probe. |
 | An FFT peak at an odd frequency | Possibly aliasing. Change the time base: a real peak stays, an aliased one moves. |
-| CH1 and CH2 look swapped | The device's *Swap CH1/CH2* setting only relabels its own screen. The panel always shows the physical inputs. |
+| CH1 and CH2 look swapped | The panel reads the device's *Swap CH1/CH2* setting when it connects (OpenOSC 0.23.7 or newer). If you changed it since, reconnect. |
 | The generator frequency measures slightly off | Normal. The generator rounds to the nearest frequency it can make. |
 | Temperature won't switch on | Type K needs a junction temperature. Enter it in **Manual junction °C**. |
 | The decoder table is empty | The decoded channel may be off or AC coupled; the Decoder workspace says so and has the switch at hand. Otherwise check that the protocol's settings match the signal. |

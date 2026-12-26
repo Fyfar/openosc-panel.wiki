@@ -4,6 +4,7 @@
 - OpenOSC firmware 0.21.4 or newer. Version 0.21.9 or newer is recommended because the scope runs about three times faster on it. See [[Firmware Compatibility]].
 - For USB: Chrome, Edge, Opera or Firefox 151 or newer, on a desktop or laptop, and a USB cable that carries data (some cables only charge). Safari and iPhones/iPads can't connect to serial devices. Android hasn't been tested.
 - For Wi-Fi: the OpenOSC Wireless Module, with OpenOSC 0.22.19 or newer on both the meter and the module. Any browser works, phones and tablets included.
+- For Bluetooth: the Wireless Module and OpenOSC 0.23.20 or newer on both, in Chrome or Edge, or the free Bluefy browser on iPhone and iPad.
 
 ## Set up the device
 
@@ -29,7 +30,9 @@ When a new version comes out while the panel is open, a message offers **Update*
 
 Once connected, the header shows the model and the firmware version, for example `ZT703S · OpenOSC 0.21.19`. If the device doesn't appear in the list, see [[Troubleshooting]].
 
-The connect screen offers USB, Wi-Fi and Bluetooth when your browser can use them. Bluetooth shows up in Chrome and Edge (on iPhone and iPad, in the free Bluefy browser) and needs OpenOSC 0.23.20 or newer on the meter and the Wireless Module.
+The connect screen offers USB, Wi-Fi and Bluetooth when your browser can use them. Bluetooth shows up in Chrome and Edge (on iPhone and iPad, in the free Bluefy browser) and needs OpenOSC 0.23.20 or newer on the meter and the Wireless Module. It opens on the link you used last.
+
+After a Bluetooth **Disconnect**, the connect screen offers **Reconnect to** your meter without the browser's device list, for as long as the page stays open. If the link drops, the panel waits up to 30 seconds for the meter to come back; **Stop** ends the wait.
 
 ## Connect over Wi-Fi
 

@@ -7,12 +7,14 @@ The panel checks the firmware version when it connects and turns on only the fea
 | 0.21.8 | On the ZT703S, fixes the generator output that could stop on its own. The sine limit becomes 223 kHz. |
 | 0.21.9 | Recommended. The scope is about three times faster, short glitches stay visible, and readings come from the device itself. Adds the Files window and XY mode. |
 | 0.21.19 | Adds the Pulse, Runt and Rise/fall triggers. |
-| 0.22.12 | A faster scope. The decoder is set up from the panel. The meter converts every thermocouple type itself. Adds ×20 and ×200 probes. |
+| 0.22.12 | A faster scope. The decoder is set up from the panel. The meter converts every thermocouple type itself. Adds ×20 and ×200 probes and arbitrary waveforms (ZT703S and ZT706S). |
 | 0.22.19 | Wi-Fi, with the Wireless Module on the same version or newer. |
 | 0.23.7 | Five more decoder protocols (1-Wire, Modbus RTU, WS2812, IR, MDIO), the Wi-Fi signal level in the status bar, and the multimeter's voltage warning follows the meter's own settings. |
-| 0.23.20 | Bluetooth, with the Wireless Module on the same version or newer: reconnects keep working and a forgotten pairing can be redone. |
+| 0.23.19 | Logging and Test sounds also play on the Wireless Module's buzzer. |
+| 0.23.20 | Bluetooth, with the Wireless Module on the same version or newer: reconnects keep working and a forgotten pairing can be redone. Adds the MAVLink, SBUS, CRSF and DShot decoders, and RC-5 and RC-6 for IR. |
 | 0.23.28 | Scope calibration from the panel (⋮ → Scope calibration), and the scope's Peak / HD mean / Auto samples. |
-| 0.23.30 | The meter measures each Bode and impedance point itself, from every sample: faster sweeps, and as precise over Wi-Fi and Bluetooth as over USB. |
+| 0.23.30 | The meter measures each Bode and impedance point itself, from every sample: faster sweeps, and as precise over Wi-Fi and Bluetooth as over USB. Adds the multimeter's 4-20 mA current loop. |
+| 0.24 | The DCF77, SDI-12, SMBus, SWD, cJTAG and I³C decoders. |
 
 The panel has been tested on a ZT703S with versions 0.21.4 to 0.21.19, and on 0.22 and 0.23 releases. A ZT706S owner reported it working. The ZT702S runs its own [port of OpenOSC](https://github.com/bve/OpenOSC-ZT702S/releases), 0.23.19-702s or newer, tested on an XE-702S.
 
@@ -26,7 +28,7 @@ Download the firmware from the [OpenOSC releases page](https://github.com/bve/Op
 
 - *Settings → Files & USB* must be on, or the device won't show up.
 - The performance profile must be 200/100. Faster profiles switch USB off.
-- *Display → Swap CH1/CH2* only changes the device's own screen. The panel always shows the physical inputs.
+- *Display → Swap CH1/CH2*: on OpenOSC 0.23.7 or newer the panel follows it, so CH1 is the same channel on both screens. It reads the setting when it connects, so reconnect after changing it. On older firmware the panel shows the physical inputs.
 - For Wi-Fi, turn on *Settings → Wireless Module → Wi-Fi SCPI*.
 - On firmware older than 0.22.12, the protocol decoder is set up on the device, under *Analyze → Decoder*. The panel shows the results.
 

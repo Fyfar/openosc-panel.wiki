@@ -44,7 +44,17 @@ The −3 dB points are measured from the flat part of the response when the swee
 
 Turn on **Cursors A B** to place two lines on the chart. Drag them (they snap to measured points) to read the frequency, gain and phase at each one, and the difference B − A in hertz, dB and degrees.
 
-**Export CSV** saves frequency, gain and phase for every point. Do this before you reload, because results aren't kept. The frequency range and points per decade are remembered.
+If the sweep starts or stops on a slope, f1 or f2 shows a dash with a hint to start lower or stop higher.
+
+**Export** saves a CSV with frequency, gain and phase for every point, or a PNG of the chart as you see it, with the results under it.
+
+## Comparing sweeps
+
+The **References** menu keeps up to two sweeps, **R1** and **R2**, for each workspace. Keep the current sweep, or load a CSV the panel exported. They're drawn as thin lines under the live sweep.
+
+**Normalise to R1** (or R2) shows the sweep minus that reference. Sweep a straight connection first and keep it as R1, then sweep your filter: the cables and probes are taken out of the result. This works in Sweep only.
+
+References survive a reload. So does your last sweep: **Restore last sweep** in the same menu brings it back. The frequency range and points per decade are remembered too.
 
 ## How accurate is it?
 
@@ -88,7 +98,7 @@ A capacitor above its self-resonance reads as an inductor: that L is its lead in
 
 **Low losses show as limits.** The two channels differ slightly in gain and phase, and that error lands mostly in Rs. Where the measured loss is smaller than that error, Rs, D and Q read as bounds, like `Rs < 13.9 Ω` or `Q > 27`. At best (R close to |X|) that's about 4 % of |X|; with R far below |Z| it grows quickly. A good film capacitor or a high-Q coil will read as a bound; a worn electrolytic shows its real ESR. The device's gain calibration (*Scope calibration → Gain*, for the ranges you use) tightens these limits and raises the |Z| ceiling below.
 
-**Export CSV** saves every point: |Z|, phase, Rs, X, C, L, whether the point is reliable and whether its loss is above the limit. The series R is in the file name.
+**Export** saves a PNG of the chart, or a CSV with every point: |Z|, phase, Rs, X, C, L, whether the point is reliable and whether its loss is above the limit. The series R is in the file name.
 
 Keep in mind:
 

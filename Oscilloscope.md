@@ -17,6 +17,7 @@ It has two workspaces: **Trace**, the scope itself, and **Decoder**, the protoco
 | FFT | Opens the spectrum under the trace. |
 | Dots / Lines | Only in XY: draws each point alone, or joins them. |
 | Export | **CSV** saves the whole capture, not only what's on screen. **PulseView (.sr)** saves it as a sigrok session for PulseView and sigrok-cli. **PNG** saves a picture of the trace with its settings, main readings and cursor values. Long captures make big files. |
+| MATH | Opens the MATH menu. See [MATH](#math). |
 | History | **Persistence** keeps old traces fading on screen, **Clear frame history** forgets the stored frames, and **References** stores a trace as R1 or R2. See [Frame history and persistence](#frame-history-and-persistence) and [References](#references). |
 
 ## Keyboard shortcuts
@@ -67,8 +68,9 @@ Pulse, Runt and Rise/fall can miss a rare bad pulse among many good ones, becaus
 
 Below the trace is a table of readouts, one row per readout with its **Current**, **Min**, **Max**, **Mean**, **σ** and **n** (how many records it counted). By default it shows the device's own set: frequency, amplitude, Vpp and duty for each channel. Rows of a channel that is off are hidden.
 
-**Measure** opens the list of all 15 readouts for both channels with their current values: frequency, period, Vpp, amplitude, top, base, max, min, mean, RMS, AC RMS, duty cycle, edge count, rise time, and the +Width and −Width of pulses. Tick up to 8. Your choice is remembered. On OpenOSC 0.21.9 and newer the device itself measures most of them, so they match its screen.
+**Measure** opens the readouts as tiles with their live values. Pick CH1, CH2 or MATH in the tabs, then tap up to 8: frequency, period, Vpp, amplitude, top, base, max, min, mean, RMS, AC RMS, duty cycle, edge count, rise time, the +Width and −Width of pulses, and CH2's phase and delay against CH1. MATH has Vpp, mean and RMS. Your choice is remembered. On OpenOSC 0.21.9 and newer the device itself measures most of them, so they match its screen.
 
+- **Markers:** tap a readout's row to show on the trace where it was measured: a dashed line for a level, the 10 % and 90 % points for rise time, the edges for a width. Tap again to hide them. Rows that have markers show a small crosshair.
 - **Statistics** count each new record once. A stopped scope is measured once. They start over when you press **Reset**, change a scope setting (Run, Stop and Single excepted), or switch between Y-T and XY.
 - Readings the device couldn't make are left out, and so are level readings while the signal clips. **n** then shows `kept/all`.
 - **+Width** is the time from a rising to a falling edge at 50 %, **−Width** the other way round. With several pulses on screen you get their mean. A pulse cut off by the edge of the screen isn't counted. Widths come from the trace on screen (up to 1024 points), so a width spanning fewer than 10 points is marked **≈**; use a faster time base for a precise value.
@@ -80,7 +82,7 @@ Below the trace is a table of readouts, one row per readout with its **Current**
 
 The FFT shows the spectrum of one channel. It uses every sample on screen, not just the points you see drawn, so it's more detailed than the trace.
 
-- Choose a window (Hann suits most signals), a scale (dBV, dBFS or linear) and the span.
+- Choose a window (Hann suits most signals), a scale (dBV, dBu, dBFS or linear) and the span.
 - The panel reads off the strongest peak's frequency and level. Turn on the A and B markers and drag them to measure differences between two points.
 - The finest frequency step is 1 divided by the time on screen. For finer steps, use a slower time base.
 - Amber notes tell you when a reading can't be trusted, for example when there are too few periods on screen.
@@ -93,6 +95,15 @@ The scope has no filter against aliasing. A signal faster than half the sample r
 **Frame history:** the panel keeps the last 100 frames it fetched. While the scope is stopped, the buttons at the bottom left of the plot (or `,` `.` Home End) step back through them. Readouts, MATH, references and the PNG follow the frame shown; statistics, the frequency counter, FFT and the CSV stay on the last capture. Run, Single, Roll and XY go back to live. The history survives volts per division, time base and trigger changes, and clears when a channel is switched on or off, the MATH operation changes, or with **Clear frame history**. These are the frames the panel received, not every capture the device made.
 
 **Persistence** (History → Persistence: 0.25 s to 10 s, or ∞) keeps earlier traces on screen, fading like on the device, brighter where the trace passes more often. It is the panel's own, so the device's setting isn't changed. It clears on any setting change, is off in Roll and hidden in XY.
+
+## MATH
+
+The **MATH** menu adds one trace the panel works out from the samples (OpenOSC 0.21.9 or newer). A greyed-out operation says why.
+
+- **Two channels:** add, subtract, multiply or divide. Where CH2 is too close to 0 V, a division goes to the edge of the plot and stays out of the readouts.
+- **One channel** (CH1 or CH2): the **integral**, starting at the left edge of the screen, the **derivative**, or a **moving average** over 2 to 1024 samples.
+- **Coupling AC** takes the average on screen out of the result.
+- **÷ R** turns CH1 − CH2 into a current. See [Curve tracer](#curve-tracer).
 
 ## References
 
@@ -108,14 +119,41 @@ References are drawn under the live traces, dimmed and dashed in the channel's c
 
 The **Decoder** workspace shows the device's protocol decoder. It reads no trace while it's open; Run/Stop, Single, the channels, Horizontal and Trigger are at hand.
 
-On OpenOSC 0.22.12 or newer you set the decoder up in the panel. **Protocol** lists UART, I²C, SPI, LIN, CAN and CAN FD, RS-232, RS-485/422 and DMX512, and from OpenOSC 0.23.7 also 1-Wire, Modbus RTU, WS2812, IR (NEC) and MDIO. Opening the workspace changes nothing on the device. Picking a protocol switches the decoder on and shows its settings, checked against what the device accepts. **Off** switches it off. Leaving the workspace switches the decoder off too.
+On OpenOSC 0.22.12 or newer you set the decoder up in the panel. The protocols are grouped:
+
+| Group | Protocols |
+|---|---|
+| Serial and buses | UART, I²C, SPI, RS-232, RS-485/422, 1-Wire* |
+| Automotive and industrial | LIN, CAN and CAN FD, DMX512, Modbus RTU*, SDI-12*** |
+| Drones and RC | MAVLink**, SBUS**, CRSF**, DShot** |
+| Chips and debug | MDIO*, SMBus***, SWD***, cJTAG***, I³C*** |
+| LEDs, IR and time signals | WS2812*, IR (NEC*, RC-5 and RC-6**), DCF77*** |
+
+\* OpenOSC 0.23.7 or newer, \*\* 0.23.20, \*\*\* 0.24. If the meter lacks a protocol, the panel tells you to update.
+
+Opening the workspace changes nothing on the device. Picking a protocol switches the decoder on and shows its settings, checked against what the device accepts. **Off** switches it off. Leaving the workspace switches the decoder off too.
 
 On older firmware, set it up on the device under *Analyze → Decoder*. The panel then shows its results.
 
-**Events** lists each decoded event with its start time, kind, ID (when the protocol has one), hex and ASCII value, flags and the protocol's own details. Long hex values wrap 16 bytes a line. For WS2812 each LED shows its number and its colour as a swatch and `#RRGGBB`; the filter finds `led 12` or a colour. The device decodes up to 512 events per capture.
+**Events** lists each decoded event with its start time, the time since the previous event (Δt), kind, ID (when the protocol has one), hex and ASCII value, flags and the protocol's own details. Long hex values wrap 16 bytes a line. For WS2812 each LED shows its number and its colour as a swatch and `#RRGGBB`; the filter finds `led 12` or a colour. SBUS, CRSF, Modbus, DShot, DCF77, IR and SWD events show what they mean, like `addr 1 fn 03 Read Holding Registers`, with the raw hex in the tooltip. The device decodes up to 512 events per capture.
 
 - Type in the **filter** field to show only events that contain that text in any column but the start time. Case doesn't matter. **Flagged only** shows just the events with errors or flags. The title says how many events are shown.
+- **Table / Text** appears when events carry text. Text joins the events shown into plain lines, like a serial terminal. One click selects it all.
 - **CSV** saves the device's own result, every event, whatever the filter shows.
+
+No signal at hand? The generator can play [test signals](Generator#decoder-test-signals) for UART, SBUS and IR.
+
+### Decoder log
+
+The log saves decoded events for as long as you leave it running, for faults that show up a few times a day. It needs desktop Chrome or Edge.
+
+1. Set the decoder up and check that events look right.
+2. Press **Start log** and pick a folder. The panel writes one pcapng file per hour, the format Wireshark uses. Times are the PC's, so you can line the log up with a network capture from the same PC. Wireshark shows the events as raw bytes.
+3. Keep the tab open and in front, and turn off PC sleep. USB works best. Press **Stop** before you close the tab, because the current hour is only written then.
+
+The meter can't capture while it decodes, so some traffic is missed. The gaps are marked in the file, and the panel shows how much of the time was covered. A busy line is covered less than a quiet one. Two channels (CH1 − CH2) are covered much less than one.
+
+For UART, RS-232 and RS-485 you can turn on **PROFIBUS telegrams**: the log then joins the bytes into telegrams and flags a wrong checksum or end byte. This hasn't been tested on a real PROFIBUS line yet.
 
 ## XY mode
 
@@ -161,7 +199,7 @@ The trace shows the 10 divisions on screen with up to 1024 points per channel (f
 
 When samples sit more than a pixel apart (fast time bases, or zoomed in), the panel draws the curve between them as the meter does: **Sinc** by default, or **Spline** or **Linear** under *Acquisition → Interpolation*. The Acquisition summary shows the mode when it isn't Sinc. It only changes the picture: measurements, cursors, FFT and exports use the samples themselves. Sinc rings a little at sharp edges, as on the meter.
 
-The CH1 and CH2 in the panel are the physical inputs. The device's *Swap CH1/CH2* display setting only changes the labels on its own screen.
+On OpenOSC 0.23.7 or newer the panel follows the device's *Swap CH1/CH2* display setting, so CH1 is the same channel on both screens. Reconnect after changing it. On older firmware the panel's CH1 and CH2 are the physical inputs.
 
 On the ZT703S, the scope's top sample rate halves while the generator is running, except for a square wave on PWM drive.
 

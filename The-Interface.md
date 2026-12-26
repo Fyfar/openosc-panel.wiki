@@ -12,7 +12,7 @@ Next to them, small badges tell you what's running in the background:
 
 Under the tabs, the Multimeter and the Oscilloscope have a second row of **workspaces**. See [below](#workspaces).
 
-On the right side of the header:
+On the right side of the header (in a narrow window some of these shrink to icons, and the model and firmware move to the status bar):
 
 | Item | What it does |
 |---|---|
@@ -21,7 +21,8 @@ On the right side of the header:
 | Local / Remote | Remote locks the buttons on the device while you work from the computer. Click again to unlock, or hold MENU on the device. |
 | Camera | Takes a picture of the device's own screen, which you can save as PNG. |
 | Terminal | The SCPI console, for typing firmware commands yourself. See [below](#the-scpi-console). |
-| Palette | Colour theme. See [below](#colour-themes). |
+| Palette | Colour theme and the multimeter's font. See [below](#colour-themes). |
+| Globe | The language: English, German, Spanish, French, Italian, Russian, Ukrainian or Simplified Chinese. It starts in your browser's language. |
 | ⋮ | **Device info & diagnostics** (sends a few status queries to the console), **Files** (see [below](#files-on-the-device)) and **Disconnect**. |
 
 ## Workspaces
@@ -32,6 +33,8 @@ A workspace is another way to use the same instrument. Switching between them on
 |---|---|
 | Multimeter | **Live** (the reading, recording and chart) and **Test** (Pass/Fail checks of parts, see [Multimeter](Multimeter#test-passfail)) |
 | Oscilloscope | **Trace** (the scope) and **Decoder** (the protocol decoder, see [Oscilloscope](Oscilloscope#decoder)) |
+| Generator | **Waveform** (the standard shapes) and **Arbitrary** (your own waveforms, see [Generator](Generator#arbitrary-waveforms)) |
+| Bode | **Sweep** (gain and phase) and **Impedance** (one part, see [Bode Plot](Bode-Plot#impedance)) |
 
 The panel remembers which workspace you had open.
 
@@ -80,7 +83,7 @@ The panel also checks typed values against what the device can actually do. A ju
 
 ## The SCPI console
 
-The terminal button in the header opens a console where you can type the firmware's text commands (SCPI) yourself, for example `*IDN?` or `SYST:ERR?`. Queries (with `?`) show the device's answer; for other commands an error appears only if the device reports one. The [OpenOSC SCPI reference](https://github.com/bve/OpenOSC/wiki/SCPI-Reference) lists every command. The console only shows on wide windows.
+The terminal button in the header opens a console where you can type the firmware's text commands (SCPI) yourself, for example `*IDN?` or `SYST:ERR?`. Queries (with `?`) show the device's answer; for other commands an error appears only if the device reports one. The [OpenOSC SCPI reference](https://github.com/bve/OpenOSC/wiki/SCPI-Reference) lists every command.
 
 It's meant for advanced users. A command typed there goes straight to the device, so it can change settings the panel then picks up.
 
@@ -98,17 +101,22 @@ The palette button picks the colour theme for the whole panel, charts included: 
 
 **System** is the default. It follows your computer's dark or light setting (Dark or Datasheet) and changes along with it, for example when your OS switches to dark mode in the evening. Pick any other theme to keep that one.
 
+The same menu sets the font of the multimeter's digits: **Mono** bold, or **Sans**, which is lighter and closer to the meter's own screen.
+
 ## What a reload keeps
 
 The browser remembers how you set up the views:
 
-- the colour theme
+- the colour theme, the multimeter's font and the language
 - the open workspace
+- the link you connected with last
 - the scope's cursor mode, trace interpolation, which sidebar sections are open and which readouts you picked
 - the FFT window, scale and span
 - the Bode range and points, and the Impedance series R
+- your last Bode sweep and the Bode references
 - the scope's persistence time
+- the MATH input, points, coupling and resistor
 - the Test workspace's reference and tolerance for each function
 - the multimeter chart's time window and a fixed Y range
 
-Device settings such as volts per division or the generator frequency are never saved in the browser. The device keeps them, and the panel reads them when it connects. The multimeter recording has its own crash protection (see [Multimeter](Multimeter#if-the-browser-crashes)). Scope captures, reference traces, Bode results and the Test batch are gone after a reload.
+Device settings such as volts per division or the generator frequency are never saved in the browser. The device keeps them, and the panel reads them when it connects. The multimeter recording has its own crash protection (see [Multimeter](Multimeter#if-the-browser-crashes)). Scope captures, reference traces and the Test batch are gone after a reload.

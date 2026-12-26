@@ -12,11 +12,21 @@ Two kinds of warning can appear under the digits. A red one shows above 60 V DC 
 
 The function buttons are grouped like the F1 to F4 keys on the device. V, A, mV and mA have one button each: click it again to flip between DC and AC.
 
+On OpenOSC 0.23.30 or newer the mA button has a third step, **4-20** (see [Current loop](#current-loop)).
+
 Range can be automatic or fixed. Continuity, diode and type K temperature have only one range, so the range panel is hidden for them.
 
 Hold freezes the reading, and Relative shows the difference from the current value. When you change the function, the meter itself resets range, hold and relative.
 
 Changing the function can take a few seconds while the meter settles. That's normal.
+
+## Level in dB
+
+In AC V and AC mV the panel can show the reading as a level too: dBm at 50 Ω (as on the meter) or 600 Ω, dBu, dBV, or **dB rel**. Pick the type in the Function panel. For dB rel, press **Set ref** and the panel shows the gain or loss against that reading. Logging and statistics stay in volts.
+
+## Current loop
+
+For 4-20 mA sensors (OpenOSC 0.23.30 or newer). The readout shows the loop as a percentage or in your own units, such as °C, psi or ppm, and says when the loop is open, low or high. With NAMUR on it shows the sensor's fault states. The **Current loop** panel sets the preset, the values at 4 and 20 mA, the unit, a 4-20 or 0-20 mA input and the transfer curve, and follows changes made on the meter. Recordings and CSV stay in amps.
 
 ## Temperature
 
@@ -42,7 +52,9 @@ You can let the reading itself control the recording. Set **Start when** the rea
 
 The value has to be something the meter can show in that function. A start at 2000 V, or a diode trigger above 3.3 V, would wait forever, so the panel refuses it with a note.
 
-Tick **Repeat** to arm again after each stop. The next run only begins once the reading has gone back outside the start condition, so a long event doesn't start dozens of runs. All runs go into the same recording, separated by gaps.
+Tick **Repeat** to arm again after each stop. The next run only begins once the reading has gone back outside the start condition, so a long event doesn't start dozens of runs. All runs go into the same recording, separated by gaps. **Laps** counts them and shows the longest, and the CSV has a session and a lap column.
+
+The levels show on the chart as dashed lines, Start in green and Stop in red. While the trigger waits, the readings it watches are drawn dimmed; they aren't recorded. A high beep marks the start and two low ones the stop.
 
 ### If the browser crashes
 
@@ -59,6 +71,8 @@ The **Line** chart can show the last 10 seconds, 1 minute, 10 minutes, 1 hour, o
 The **Histogram** shows how often each value came up. Values far from the rest are collected in an amber bar at each edge.
 
 The Y axis scales itself by default. You can set a fixed range instead; an amber label then tells you when readings go off the top or the bottom. Min must be below Max, and both must be inside what the meter can read in that function. Move the mouse over the chart to see the time and value of a reading.
+
+Once logging is stopped, drag across the chart to zoom in, or use the `‹ › − +` buttons on a touch screen. **Reset** goes back to the time window. Statistics and CSV still cover the whole recording.
 
 ## Statistics
 

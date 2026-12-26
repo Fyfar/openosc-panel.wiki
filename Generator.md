@@ -1,5 +1,7 @@
 The generator works in both device modes, so opening this tab never interrupts anything. It keeps running while you use other tabs, and a green GEN badge in the header shows its shape and frequency.
 
+It has two workspaces: **Waveform**, the standard shapes, and **Arbitrary**, for your own waveforms (see [Arbitrary waveforms](#arbitrary-waveforms)).
+
 ## Shape and frequency
 
 Pick Sine, Square, Triangle, Half sine, Positive sine or Ramp.
@@ -45,7 +47,33 @@ When you switch shapes, the panel doesn't lower the amplitude for you. If it's t
 
 The preview draws one period of the output on a 0 to 5 V scale.
 
+## Servo tester
+
+The servo tester drives an RC servo with a 50 Hz square wave. Set the pulse width (0.5 to 2.5 ms), or an angle from 0 to 180°. Widths move in 20 µs steps, so the angle is rounded a little. It never turns the output on for you.
+
+## Arbitrary waveforms
+
+The **Arbitrary** workspace plays a table of points you make yourself. It needs OpenOSC 0.22.12 or newer and works on the ZT703S (up to 1024 points) and ZT706S (up to 255). The ZT702S has no arbitrary generator.
+
+1. Pick what to build the table from: a **Preset** (sinc, exponential decay, staircase, noise, burst, cardiac and more), a **CSV file**, a **Scope trace**, or a **Decoder test** signal.
+2. Check the preview, then press **Upload**. The panel turns the output off first; turn it on again in **Output**.
+3. Set the **Sample rate** or the **Frequency**. Frequency is the rate divided by the number of points.
+
+The low and high codes set the level. They are raw converter values, not volts, so check the level with the scope.
+
+### Decoder test signals
+
+**Decoder test** makes a signal the meter's own [decoder](Oscilloscope#decoder) can read, so you can try a protocol without any other hardware:
+
+- **UART:** your own text (`\xNN` for any byte), 1200 to 187500 baud, with parity, stop bits and idle level.
+- **SBUS:** one frame with the 16 channels on a ramp from 172 to 1811. It needs 700 points, so it only fits the ZT703S.
+- **IR:** a remote control code as an IR receiver puts it out: NEC, and RC-5 or RC-6 on OpenOSC 0.23.20 or newer.
+
+Connect the generator output to a scope channel. A note under the fields lists the decoder settings to use. The signal brings its own sample rate, so the Rate fields are locked until you upload it.
+
 ## Good to know
+
+On the ZT703S with OpenOSC 0.24 or newer, a sweep or burst set on the meter shows as a label on the Waveform tab. It can only be changed on the meter.
 
 The generator isn't a precise frequency source. The real output can differ a little from what you set: 150 000 Hz comes out as about 150 038 Hz, for example, and the panel still shows 150 000. Measure it with the scope when the exact frequency matters.
 
