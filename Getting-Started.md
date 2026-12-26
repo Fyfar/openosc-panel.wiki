@@ -1,6 +1,6 @@
 ## What you need
 
-- A ZOYI ZT703S or ZT706S, or a ZT702S / XE-702S with the [ZT702S port of OpenOSC](https://github.com/bve/OpenOSC-ZT702S) (0.23.19-702s or newer).
+- A ZOYI ZT703S or ZT706S, or a ZT702S / XE-702S with the [ZT702S port of OpenOSC](https://github.com/bve/OpenOSC-ZT702S) (0.23.19-702s or newer). For a Hantek 2C or 2D scope, see [[Hantek Scopes]].
 - OpenOSC firmware 0.21.4 or newer. Version 0.21.9 or newer is recommended because the scope runs about three times faster on it. See [[Firmware Compatibility]].
 - For USB: Chrome, Edge, Opera or Firefox 151 or newer, on a desktop or laptop, and a USB cable that carries data (some cables only charge). Safari and iPhones/iPads can't connect to serial devices. Android hasn't been tested.
 - For Wi-Fi: the OpenOSC Wireless Module, with OpenOSC 0.22.19 or newer on both the meter and the module. Any browser works, phones and tablets included.

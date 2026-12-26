@@ -2,6 +2,8 @@ OpenOSC Panel lets you use a ZOYI ZT703S, ZT702S or ZT706S from your web browser
 
 The device has to run the [OpenOSC](https://github.com/bve/OpenOSC) firmware. The stock ZOYI firmware can't be controlled over USB.
 
+Hantek 2C42, 2C72, 2D42 and 2D72 scopes work too, with their own open firmware. See [[Hantek Scopes]].
+
 ![OpenOSC Panel](https://raw.githubusercontent.com/Fyfar/openosc-panel/main/images/hero.jpg)
 
 **[Open the app](https://fyfar.github.io/openosc-panel/)**
@@ -27,6 +29,7 @@ If you're new, read [[Getting Started]] first, then [[The Interface]]. Each inst
 - [[Troubleshooting]] covers connection problems and readings that look wrong.
 - [[Limitations]] lists what the panel can't do yet.
 - [[Firmware Compatibility]] says which OpenOSC version you need for which feature.
+- [[Hantek Scopes]] covers the Hantek 2C and 2D models.
 
 Found a bug? [Open an issue](https://github.com/Fyfar/openosc-panel/issues/new/choose) and include your device model, the OpenOSC version and the panel version.
 

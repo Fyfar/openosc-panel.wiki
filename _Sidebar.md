@@ -19,5 +19,6 @@
 - [[Troubleshooting]]
 - [[Limitations]]
 - [[Firmware Compatibility]]
+- [[Hantek Scopes]]
 
 The USB port isn't isolated. Never measure mains while the cable is plugged in.
